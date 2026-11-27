@@ -381,13 +381,18 @@ at `listOfCellsForControlOutcome`, with neither `controlOutcomeFormat` nor
 `controlOutcome-Format2` around it, and it is not yet established whether that
 is the intended encoding.
 
-## Separate finding, on the O-RAN SC side
+## Separate finding, in the example xApp library
 
 Before any of the above could be measured, every control request from the
 stock CCC xApp was rejected by the DU with a decode failure on one field,
 then `RIC Control Service not supported`, then a RIC Control Failure.
 
-`xApps/python/lib/e2sm_ccc_module.py` builds one control message carrying two
+The file is `xApps/python/lib/e2sm_ccc_module.py` in
+[srsran/oran-sc-ric](https://github.com/srsran/oran-sc-ric). That repository
+starts the O-RAN SC i-release RIC containers, but its example xApps and their
+library are its own code: `Copyright: 2024, Software Radio Systems Limited`
+in its COPYRIGHT file, AGPL-3.0. So this finding is against that library, not
+against an O-RAN SC component. It builds one control message carrying two
 different resource types for the same structure: `"resourceType": "PRB"` in
 `oldValuesOfAttributes` at line 91, and `"resourceType": "PRB_DL"` in
 `newValuesOfAttributes` at line 111. Nothing in the request changes the
