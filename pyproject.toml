@@ -1,6 +1,6 @@
 [project]
 name = "ricproof"
-version = "0.2.0"
+version = "0.3.0"
 description = "ricproof: a conformance test suite that measures whether Open RAN RIC stores notice tampering (agmi method applied to the RAN Intelligent Controller)"
 readme = "README.md"
 license = {file = "LICENSE"}

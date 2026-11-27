@@ -1,0 +1,38 @@
+e2-control-applied, DU-side log window, second probe run, 27 Nov 2026.
+
+OCUDU gNB commit 19ac0af9e750bae8903351130b603347ee490c6d, cell PLMN 00101
+NR-CGI 00066C000, one RRM policy member SST 1. Timestamps are UTC.
+
+Taken from the gNB's own log at all_level: info, with the PHY layer filtered
+out:
+
+  tail -n +<mark> /tmp/gnb.log | grep -vE '\[PHY' \
+    | grep -inE 'e2-du|e2sm-ccc|du-mng|skip|invalid|asn1|control'
+
+Probe steps, in order: min 10 max 50, min 80 max 20, min 10 max 150,
+min 10 max 50. The dedicated ratio was 25 on all four.
+
+51:2026-11-27T18:10:43.275402 [E2-DU   ] [I] E2AP SDU, "initiatingMessage.RICcontrolRequest"
+52:2026-11-27T18:10:43.275404 [E2-DU   ] [I] Received RIC Control Request
+53:2026-11-27T18:10:43.275501 [E2SM-CCC] [I] E2SM-CCC: O-RRMPolicyRatio Control Request for NR-CGI=[plmn: 00101, nci: 6733824]
+63:2026-11-27T18:10:43.275558 [DU-MNG  ] [I] DU reconfiguration procedure for RRM policy update completed
+64:2026-11-27T18:10:43.275606 [E2-DU   ] [I] Sending E2 RIC Control Acknowledge
+77:2026-11-27T18:10:47.279516 [E2-DU   ] [I] E2AP SDU, "initiatingMessage.RICcontrolRequest"
+78:2026-11-27T18:10:47.279519 [E2-DU   ] [I] Received RIC Control Request
+79:2026-11-27T18:10:47.279581 [E2SM-CCC] [I] E2SM-CCC: O-RRMPolicyRatio Control Request for NR-CGI=[plmn: 00101, nci: 6733824]
+89:2026-11-27T18:10:47.279605 [DU-MNG  ] [W] Invalid min/max PRB policy ratio for {PLMN=00101, SST=1, SD=16777215} in cell 0: min_prb=41 > max_prb=10. Skipping update.
+90:2026-11-27T18:10:47.279608 [DU-MNG  ] [I] DU reconfiguration procedure for RRM policy update completed
+91:2026-11-27T18:10:47.279642 [E2-DU   ] [I] Sending E2 RIC Control Acknowledge
+104:2026-11-27T18:10:51.283431 [E2-DU   ] [I] E2AP SDU, "initiatingMessage.RICcontrolRequest"
+105:2026-11-27T18:10:51.283434 [E2-DU   ] [I] Received RIC Control Request
+106:2026-11-27T18:10:51.283517 [E2-DU   ] [I] Sending E2 RIC Control Failure
+119:2026-11-27T18:10:55.287514 [E2-DU   ] [I] E2AP SDU, "initiatingMessage.RICcontrolRequest"
+120:2026-11-27T18:10:55.287517 [E2-DU   ] [I] Received RIC Control Request
+121:2026-11-27T18:10:55.287602 [E2SM-CCC] [I] E2SM-CCC: O-RRMPolicyRatio Control Request for NR-CGI=[plmn: 00101, nci: 6733824]
+131:2026-11-27T18:10:55.287624 [DU-MNG  ] [I] DU reconfiguration procedure for RRM policy update completed
+132:2026-11-27T18:10:55.287670 [E2-DU   ] [I] Sending E2 RIC Control Acknowledge
+
+Reading it. Step 2, at 18:10:47, is the measurement. The node logged the
+skip at .279605, reported the reconfiguration completed at .279608, and sent
+the acknowledge at .279642. Step 3, at 18:10:51, logged no E2SM-CCC parse
+line at all and sent a failure 83 microseconds after receiving the request.

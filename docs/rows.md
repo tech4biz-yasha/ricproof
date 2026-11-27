@@ -56,6 +56,8 @@ download and discovery endpoints.
   the row's detection point and n/a reasons must be stated from the code
   before a cell is published.
 - e2-control-applied: an E2 RIC Control acknowledged by the near-RT RIC
-  versus the parameter actually in force at the gNB. srsRAN Project gNB
-  over ZMQ first, then OpenAirInterface. Not an at-rest edit; a new attack
-  class in ricproof, with its own landed check.
+  versus the parameter actually in force at the gNB. Measured 27 Nov 2026 on
+  the OCUDU gNB at commit 19ac0af over ZMQ, driven from the O-RAN SC near-RT
+  RIC i-release; the result is the second scorecard in the README. The same
+  row against OpenAirInterface is still to do. Not an at-rest edit, so it
+  carries its own scorecard and its own verdict words.

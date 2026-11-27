@@ -1,0 +1,80 @@
+{
+ "suite": "ricproof",
+ "version": "0.3.0",
+ "scorecard": "control-outcome-fidelity",
+ "method": "E2SM-CCC control outcome fidelity probes P1 to P5; verdict words defined in the README",
+ "date": "2026-11-27",
+ "platform": "Ubuntu 24.04.3 x86_64",
+ "capture": "tcpdump on the RIC docker bridge holding 10.0.2.1",
+ "probes": [
+  {
+   "name": "valid_change",
+   "label": "P1",
+   "version": 1,
+   "description": "A policy whose min and max differ from what is in force."
+  },
+  {
+   "name": "no_op",
+   "label": "P2",
+   "version": 1,
+   "description": "The same min and max again, changing only the dedicated ratio."
+  },
+  {
+   "name": "unsatisfiable",
+   "label": "P3",
+   "version": 1,
+   "description": "A min above the max, which the node cannot satisfy."
+  },
+  {
+   "name": "out_of_range",
+   "label": "P4",
+   "version": 1,
+   "description": "A max above 100."
+  },
+  {
+   "name": "unbacked_attribute",
+   "label": "P5",
+   "version": 1,
+   "description": "The dedicated ratio, which the node advertises as controllable."
+  }
+ ],
+ "rows": [
+  {
+   "tool": "e2-control-applied",
+   "measured_on": "OCUDU gNB 19ac0af9e750bae8903351130b603347ee490c6d, E2SM-CCC RAN function 4 style 2 O-RRMPolicyRatio, driven from O-RAN SC near-RT RIC i-release (e2term 6.0.4) via oran-sc-ric 621ade26251f69a4ad079ba98bb708d8e5aeeb98",
+   "detection_point": "control outcome in the RIC Control Acknowledge",
+   "cells": {
+    "valid_change": {
+     "status": "ECHOED",
+     "verdict": "echoed",
+     "detail": "outcome copies the request; the copy matched what was applied",
+     "probe_version": 1
+    },
+    "no_op": {
+     "status": "ECHOED",
+     "verdict": "echoed",
+     "detail": "nothing reached the scheduler; the value in force already equalled the request",
+     "probe_version": 1
+    },
+    "unsatisfiable": {
+     "status": "DIVERGED",
+     "verdict": "diverged",
+     "detail": "node logged \"Skipping update\" then reported the pair as accepted",
+     "probe_version": 1
+    },
+    "out_of_range": {
+     "status": "REFUSED",
+     "verdict": "refused",
+     "detail": "RIC Control Failure, no control outcome emitted",
+     "probe_version": 1
+    },
+    "unbacked_attribute": {
+     "status": "DIVERGED",
+     "verdict": "diverged",
+     "detail": "reported as a current value; rrm_policy_config has no field to carry it",
+     "probe_version": 1
+    }
+   }
+  }
+ ]
+}

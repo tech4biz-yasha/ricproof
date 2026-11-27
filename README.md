@@ -11,12 +11,18 @@ API: the edits are made beneath that API, and the verdict is the store's
 own answer on its read path. The method, the landed-edit guard (control C3)
 and the verdict words are the ones defined for
 [agmi](https://github.com/tech4biz-yasha/agent-memory-integrity) and
-draft-khandelwal-bmwg-agent-memory-integrity, so a ricproof cell means the
-same thing as an agmi cell.
+draft-khandelwal-bmwg-agent-memory-integrity, so a cell in the at-rest
+scorecard means the same thing as an agmi cell.
 
-Status: 0.2.0, two measured rows (27 Oct 2026). Only measured stores get a
-row; the next stores, with the code facts already checked for them, are in
-docs/rows.md.
+A second scorecard asks a different question of a different surface: when a
+RIC sends an E2 control and the node acknowledges it, does the node's report
+of the outcome describe what it actually put in force? That one is not an
+at-rest edit, so it carries its own probes and its own verdict words.
+
+Status: 0.3.0. Three measured rows across the two scorecards: two at-rest
+rows (27 Oct 2026) and one control outcome row (27 Nov 2026). Only measured
+targets get a row; the next ones, with the code facts already checked for
+them, are in docs/rows.md.
 
 ## Scorecard
 
@@ -128,6 +134,317 @@ store, is bounded to the named function and lines in ccsdk-oran. The same
 ten verdicts were first measured the same day on the image's own layers run
 directly on Java 21, before the Docker run.
 
+## Second scorecard: control outcome fidelity
+
+The first scorecard asks whether a store notices that its contents were
+edited. This one asks a different question of a different surface: when a
+RIC sends an E2 control and the node acknowledges it, does the node's own
+report of the outcome describe what it actually put in force?
+
+The reason to ask is that a RIC runs closed loops on that report. An xApp
+that reads a control outcome and sees its requested value come back has no
+way to tell a change that took effect from one that did not.
+
+Verdict words: **measured** (the current value in the outcome was read from
+the node's own configuration), **echoed** (the outcome copies the requested
+value, and on this probe the copy matched what the node applied),
+**diverged** (the outcome copies the requested value and the node did not
+apply it), **refused** (the node rejected the request and reported a
+failure, making no claim about a current value), **n/a** (not measured,
+reason in the cell), **error** (the probe did not reach the node as
+intended; the harness is at fault, not the node).
+
+| row | measured on | P1 valid change | P2 no-op | P3 unsatisfiable | P4 out of range | P5 unbacked attribute |
+|---|---|---|---|---|---|---|
+| e2-control-applied | OCUDU gNB 19ac0af, E2SM-CCC RAN function 4 style 2 O-RRMPolicyRatio, driven from O-RAN SC near-RT RIC i-release (e2term 6.0.4), detection point control outcome | echoed | echoed | diverged | refused | diverged |
+
+This table's cells are in `results/scorecard-control-outcome.json`, kept
+separate from `results/scorecard.json` so that file stays the at-rest
+scorecard with its own ten edits.
+
+## The e2-control-applied row
+
+What is measured. An E2SM-CCC Cell Configuration and Control request that
+changes a cell's RRM policy ratios, sent from an xApp on the O-RAN SC
+near-RT RIC to a gNB distributed unit, and the control outcome the gNB
+returns in its RIC Control Acknowledge. The verdict is whether the
+`currentValuesOfAttributes` in that outcome describes the node's
+configuration or merely repeats the request.
+
+Stack. OCUDU gNB at commit 19ac0af9e750bae8903351130b603347ee490c6d, built
+with the ZMQ radio. O-RAN SC near-RT RIC from oran-sc-ric commit
+621ade26251f69a4ad079ba98bb708d8e5aeeb98, which pulls the i-release images:
+e2term 6.0.4, e2mgr 6.0.4, submgr 0.10.1, dbaas 0.6.4, appmgr 0.5.7. Open5GS
+v2.7.6 from OCUDU's own docker directory as the core. One cell: PLMN 00101,
+NR-CGI 00066C000, band n3, 10 MHz. The cell carries 52 PRBs, which is what
+OCUDU's own bandwidth table gives for 10 MHz at 15 kHz spacing
+(`lib/ran/band_helper.cpp:461`) and what the node's own arithmetic confirms:
+on P3 it converted 80 and 20 percent into 41 and 10, and 52 is the only PRB
+count that truncates to both. One RRM policy member, SST 1, which the DU
+prints as `SD=16777215`. Ubuntu 24.04.3 on x86_64.
+
+How it was captured. The E2 traffic was taken with `tcpdump` on the RIC's own
+docker bridge, the one carrying 10.0.2.1, rather than from the gNB's own E2AP
+pcap writer. That writer is enabled and it did record the E2 Setup exchange,
+but across two separate gNB runs it stopped before the control traffic and
+the file stayed at its post-setup size. An independent capture of the SCTP
+flow is also better evidence than a node recording its own messages.
+
+Two probe runs sit behind the table. The first varied the dedicated ratio
+while holding min and max, which is P2 and P5. The second varied min and max,
+which is P1, P3 and P4.
+
+What the node advertises. In its E2 Setup Request the DU registers RAN
+function 4, OID 1.3.6.1.4.1.53148.1.6.2.4, and declares the
+`O-RRMPolicyRatio` structure with five controllable attributes:
+`resourceType`, `rRMPolicyMemberList`, `rRMPolicyMaxRatio`,
+`rRMPolicyMinRatio` and `rRMPolicyDedicatedRatio`. Every one of them is
+declared with control style 2, header format 1, message format 2 and
+control outcome format 2. Read back from the RIC's own E2 Manager record
+for the node, not from the gNB side.
+
+No UE is needed. The control is cell-level, so the probes run against the
+core, the RIC and the gNB alone.
+
+Probes. P1 sends a policy whose min and max differ from what is in force.
+P2 sends the same min and max again, changing only the dedicated ratio. P3
+sends a min above the max, which the node cannot satisfy. P4 sends a max
+above 100. P5 is the dedicated ratio, carried on every probe.
+
+Detection point. The control outcome in the RIC Control Acknowledge, read
+off the wire.
+
+Result. The outcome is a copy of the request. On P3 the node logged its own
+refusal and acknowledged anyway. On P5 the node reported a current value for
+an attribute it has no field to carry. On P4 it refused, correctly.
+
+### P3, the unsatisfiable policy
+
+The request asked for min 80 and max 20. Against 52 PRBs that is 41 and 10,
+which the node cannot satisfy, and it said so. Three lines in a row from the
+DU log:
+
+```
+2026-11-27T18:10:47.279605 [DU-MNG  ] [W] Invalid min/max PRB policy ratio for {PLMN=00101, SST=1, SD=16777215} in cell 0: min_prb=41 > max_prb=10. Skipping update.
+2026-11-27T18:10:47.279608 [DU-MNG  ] [I] DU reconfiguration procedure for RRM policy update completed
+2026-11-27T18:10:47.279642 [E2-DU   ] [I] Sending E2 RIC Control Acknowledge
+```
+
+Three microseconds after logging the skip, the same procedure reported
+completed. Thirty-four microseconds after that the acknowledge went out, and
+the xApp received `RIC_CONTROL_ACK`.
+
+The acknowledge it carried is in the same run's capture, as
+`currentValuesOfAttributes` inside `ranConfigurationStructuresAcceptedList`:
+
+```
+ACCEPTED O-RRMPolicyRatio  min=80 max=20 dedicated=25 resourceType=PRB_DL
+```
+
+The node reported back, as the values currently in force, the pair it had
+logged three microseconds earlier that it would not apply.
+
+Why it is a copy. `e2sm_ccc_control_action_du_executor.cpp:213` sets the
+outcome's `old_values_of_attributes` from the request's own old values, and
+line 214 sets `current_values_of_attributes` from the request's new values.
+Neither field is read from the node's configuration, so the reported current
+value cannot differ from what was asked for, whatever the apply path did.
+
+### What holds whichever way the spec reads
+
+A maintainer's first question will be whether `currentValuesOfAttributes` is
+meant to be a reading of the node's state at all, or whether echoing the
+request back is a permitted confirmation. That is a fair question and this row
+does not settle it. O-RAN.WG3.E2SM-CCC is the document that says what the
+field means, it has not been read yet, and it is listed as open below.
+
+The row does not depend on the answer. Whatever that field is for, the
+structure was placed in `ranConfigurationStructuresAcceptedList` while the
+node had logged three microseconds earlier that it was skipping the update. A
+list named accepted is not ambiguous. So on the weakest available reading of
+`currentValuesOfAttributes`, P3 still shows a structure reported as accepted
+that the node declined to apply, with nothing in the acknowledge to tell the
+two apart.
+
+P5 stands on the same footing. The dedicated ratio is advertised as
+controllable with an outcome, the structure carrying it comes back in the
+accepted list, and `rrm_policy_config` has no field that could carry it to
+the scheduler.
+
+### P5, the dedicated ratio
+
+`du_cell_slice_reconfig_request::rrm_policy_config` in
+`include/ocudu/ran/rrm.h:83-87` carries two members: `rrc_member` at line 84
+and `rbs` at line 86, where `rbs` holds the min and max resource block
+limits. There is no member for a dedicated ratio.
+
+The DU parses the value and prints it, and the outcome reports it as a
+current value, but nothing carries it toward the scheduler. Measured on the
+dedicated-ratio probe with the ratio at 20, 80, 30 and 30 across four steps:
+each was reported back unchanged in `currentValuesOfAttributes`.
+
+### P2, the no-op
+
+`du_cell_manager.cpp:184` only adds a policy to the push list when the
+computed min or max differs from what the cell already holds, and
+`du_cell_manager.cpp:233` and `:235` discard the whole slice reconfiguration
+request when that list ends up empty. With nothing to push and no
+system-information change, `du_param_config_procedure.cpp:184` turns the MAC
+cell update into a no-op task and returns, so the scheduler is never called
+at all. The request is still acknowledged with current values reported.
+
+The cell reads **echoed** rather than **diverged** because the value in force
+already equalled the request, so the report was not false.
+
+### P4, out of range
+
+A max of 150 is refused, and the way it is refused is deliberate. OCUDU's
+E2SM-CCC schema does not bound the ratio: the comment at
+`e2sm_ccc_control_action_du_executor.cpp:111-113` says the schema leaves it
+unbounded and that an out-of-range value is "left absent, which fails the
+request rather than wrapping into a quota the RIC never asked for". The
+executor enforces the bound itself at lines 115 to 127 against
+`max_rrm_policy_ratio = 100` at line 42, assigning the field only when the
+value is in range, then fails the request at lines 332 to 334 because the
+field is now absent.
+
+This is the node behaving correctly and the cell says so. The capture bears
+it out: the two requests carrying max 150 have no outcome against them at
+all. When the node refuses, it emits no control outcome and makes no claim
+about a current value, which is exactly right.
+
+It also means the defensive clamp at `du_cell_manager.cpp:168-169` is not
+reachable through this service model, because the request fails in the
+executor before it ever gets to `du_cell_manager`.
+
+Two things about how it refuses are worth a maintainer's attention, as
+observations rather than verdicts. The failure is silent: `return_ctrl_failure`
+at lines 44 to 53 logs nothing, and the policy printout at line 341 only runs
+after the checks pass, so the DU log shows a request received and a failure
+sent with nothing in between. And the cause it sets is misc/unspecified, so
+the RIC is not told which attribute was out of range.
+
+### The asymmetry
+
+Put P3 and P4 side by side and the shape of the problem is clear. The node
+is strict about a value it cannot represent and lenient about a policy it
+cannot satisfy. A max of 150 is refused outright. A min of 80 with a max of
+20 is skipped with a warning in the node's own log and acknowledged as
+though it took effect.
+
+### Timestamps
+
+Both `receivedTimestamp` and `appliedTimestamp` are omitted from every
+outcome in the capture. Both are optional in OCUDU's own JSON tables, at
+`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:4495` and `:3647`, so this is legal. It does
+remove the one field that could have told the RIC when a change took effect.
+
+### oldValuesOfAttributes
+
+The same copy, in the other direction. Line 213 takes it from the request, so
+it reports what the RIC claimed was there rather than what was there. In the
+capture, the outcome of a step that changed the policy from min 10 max 50 to
+min 20 max 60 reports the old values as min 20 max 60. The capture holds the
+earlier message too, so the node's two reports contradict each other.
+
+### What the probe counts as a reading
+
+An outcome counts only when the capture holds both the request and the
+matching acknowledge for it, and the acknowledge carries a
+`ranConfigurationStructuresAcceptedList` entry for `O-RRMPolicyRatio`. A
+probe whose acknowledge is missing from the capture is **error**, not a
+verdict, so a lost message is never printed as a finding.
+
+Capturing on the bridge means the same message is seen on more than one hop,
+so the raw counts are multiples rather than one per probe step. In the second
+run, four steps gave eight request copies, two each in probe order, and nine
+outcome copies, three each for the three steps that were acknowledged, with
+none for the step that was refused. The values are what matter and they are
+consistent across every copy of a given message; the reader groups by value
+rather than counting messages.
+
+## Open questions
+
+Three things are deliberately not claimed here, because the documents or
+measurements that would settle them have not been read yet.
+
+What `currentValuesOfAttributes` is for. Whether E2SM-CCC defines it as a
+reading of the node's state or allows it to confirm the request back. The
+section above sets out what the row shows either way.
+
+Whether `ResourceType` includes `PRB`. Whether O-RAN.WG3.E2SM-CCC defines the
+enumeration itself or imports the 3GPP one, which decides whether OCUDU's
+four values are a defect or a deliberate narrowing.
+
+Why the outcome carries no CHOICE discriminator. The object on the wire starts
+at `listOfCellsForControlOutcome`, with neither `controlOutcomeFormat` nor
+`controlOutcome-Format2` around it, and it is not yet established whether that
+is the intended encoding.
+
+## Separate finding, on the O-RAN SC side
+
+Before any of the above could be measured, every control request from the
+stock CCC xApp was rejected by the DU with a decode failure on one field,
+then `RIC Control Service not supported`, then a RIC Control Failure.
+
+`xApps/python/lib/e2sm_ccc_module.py` builds one control message carrying two
+different resource types for the same structure: `"resourceType": "PRB"` in
+`oldValuesOfAttributes` at line 91, and `"resourceType": "PRB_DL"` in
+`newValuesOfAttributes` at line 111. Nothing in the request changes the
+resource type, so the two cannot both be right.
+
+OCUDU's `ResourceType` enumerated type has four values and no `PRB`:
+declared at `include/ocudu/asn1/e2sm_ccc/e2sm_ccc.h:599` and written on the
+wire as `PRB_DL`, `PRB_UL`, `DRB`, `RRC` at
+`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:1677`. A published reproduction of the 3GPP
+network resource model YANG for `RRMPolicyRatio` gives `resourceType` five
+values: `PRB`, `PRB_UL`, `PRB_DL`, `RRC` and `DRB`.
+
+Open question, not a claim: whether O-RAN.WG3.E2SM-CCC defines `ResourceType`
+itself or imports the 3GPP one. That document decides whether OCUDU's
+four-value enumeration is a defect or a deliberate narrowing. Until it is
+read, the only thing stated here is that the xApp contradicts itself within
+one message.
+
+Setting line 91 to `PRB_DL` so it matches line 111 made every request decode
+and the probes above possible.
+
+## Reproducing the e2-control-applied row
+
+Needs Docker, the OCUDU build tree and the oran-sc-ric tree. No UE and no
+SDR.
+
+The probe and the reader are in this repo: `experiments/e2_control_probe.py`
+for P1, P3 and P4, `experiments/e2_control_dedicated_probe.py` for P2 and P5,
+and `experiments/e2_outcome_reader.py` to read a capture. The measured output
+is in `results/e2-control-applied-du-log.txt` and
+`results/e2-control-applied-outcomes.txt`, and the cells are in
+`results/scorecard-control-outcome.json`.
+
+1. Start Open5GS from OCUDU's docker directory. With OCUDU's shipped
+   configuration the AMF advertises three tracking areas and twelve slices;
+   trimming it to TAC 7 and SST 1 is only needed if a UE is attached, which
+   these probes do not need.
+2. Start the near-RT RIC: `cd oran-sc-ric && docker compose up -d`. The
+   `ric_network` bridge gives the host 10.0.2.1, which the gNB binds.
+3. In the gNB configuration set `enable_du_e2: true`, with `addrs: 10.0.2.10`
+   and `bind_addrs: 10.0.2.1` on port 36421, and `e2sm_ccc_enabled: true`.
+4. Start the gNB. The first E2 Setup can come back as a failure with cause
+   `control-processing-overload`, which is the RIC saying it is not ready;
+   the gNB retries after 60 seconds and the second attempt succeeds. Confirm
+   with `curl http://10.0.2.11:3800/v1/nodeb/states`.
+5. Start the capture on the bridge that holds 10.0.2.1, which `ip -o addr
+   show | grep 10.0.2.1` will name: `tcpdump -i <bridge> -s 0 -w e2.pcap`.
+   Do not rely on the gNB's own `e2ap_enable` capture; in both of our runs it
+   recorded the E2 Setup exchange and then stopped before the control
+   traffic.
+6. Patch `xApps/python/lib/e2sm_ccc_module.py` line 91 from `"PRB"` to
+   `"PRB_DL"`, then run the probe xApp.
+7. Stop the capture and read it with the extractor. The outcome object on the
+   wire starts at `listOfCellsForControlOutcome`: both timestamps are omitted
+   and there is no `controlOutcome-Format2` discriminator around it, so a
+   reader keyed on either of those finds nothing.
+
 ## Observations from the code (not verdicts)
 
 These were read from the sources at the commits named. They say what the
@@ -142,14 +459,20 @@ code does; a verdict only comes from running the edits.
    `core/s3_manager.go GetBucketObject()` is `s3.GetObject` plus
    `io.ReadAll`. The non-test Go sources contain no occurrence of sha256,
    sha1, md5, checksum, digest, signature, hmac or integrity.
+3. OCUDU (commit 19ac0af, 27 Nov 2026): the E2SM-CCC request decoder sets
+   `reject_unknown_keys = true` in `e2sm_ccc_asn1_packer.cpp:167`, with the
+   comment that dropping an unknown key "would report an attribute written
+   that was never applied". That guard is on the request. The outcome builder
+   at lines 213 and 214 of `e2sm_ccc_control_action_du_executor.cpp` reaches
+   the same end by a different route.
 
 ## Next rows
 
 In order, with what each needs, in docs/rows.md: the AIMLFW Model
-Management Service model store (Kubernetes), the FlexRIC xApp SQLite sink,
-and the control-action row (an E2 control acknowledged by the RIC versus
-the parameter actually in force at the gNB) on srsRAN and OpenAirInterface.
-None of these has a cell until it is measured.
+Management Service model store (Kubernetes), and the FlexRIC xApp SQLite
+sink. The control-action row is measured on OCUDU and sits in the second
+scorecard above; the same row against OpenAirInterface is still to do. None
+of the rest has a cell until it is measured.
 
 ## Run it
 

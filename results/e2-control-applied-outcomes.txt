@@ -1,0 +1,82 @@
+e2-control-applied, control requests and control outcomes off the wire,
+second probe run, 27 Nov 2026.
+
+Captured with tcpdump on the RIC docker bridge carrying 10.0.2.1, not from
+the gNB's own E2AP pcap writer. That writer is enabled in the configuration
+and recorded the E2 Setup exchange, but in both runs it stopped before the
+control traffic.
+
+Read with experiments/e2_outcome_reader.py. Capturing on the bridge sees the
+same message on more than one hop, so each request appears twice and each
+outcome three times; the values are identical across every copy.
+
+    requests=8 outcomes=9
+
+    REQUESTED (newValuesOfAttributes)
+      req 1  min=10 max=50 dedicated=25 rt=PRB_DL
+      req 2  min=10 max=50 dedicated=25 rt=PRB_DL
+      req 3  min=80 max=20 dedicated=25 rt=PRB_DL
+      req 4  min=80 max=20 dedicated=25 rt=PRB_DL
+      req 5  min=10 max=150 dedicated=25 rt=PRB_DL
+      req 6  min=10 max=150 dedicated=25 rt=PRB_DL
+      req 7  min=10 max=50 dedicated=25 rt=PRB_DL
+      req 8  min=10 max=50 dedicated=25 rt=PRB_DL
+
+    REPORTED BACK (currentValuesOfAttributes)
+      out 1  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+      out 2  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+      out 3  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+      out 4  ACCEPTED O-RRMPolicyRatio  min=80 max=20 dedicated=25 rt=PRB_DL
+      out 5  ACCEPTED O-RRMPolicyRatio  min=80 max=20 dedicated=25 rt=PRB_DL
+      out 6  ACCEPTED O-RRMPolicyRatio  min=80 max=20 dedicated=25 rt=PRB_DL
+      out 7  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+      out 8  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+      out 9  ACCEPTED O-RRMPolicyRatio  min=10 max=50 dedicated=25 rt=PRB_DL
+
+Reading it. Step 1 asked for min 10 max 50 and the outcome reports 10 and
+50. Step 2 asked for min 80 max 20, which the DU logged it would not apply,
+and the outcome reports 80 and 20 in the accepted list. Step 3 asked for max
+150 and has no outcome against it at all, which is the node refusing and
+making no claim. Step 4 returned to min 10 max 50.
+
+One outcome in full, showing that the object on the wire begins at
+listOfCellsForControlOutcome with no CHOICE discriminator around it, and that
+both receivedTimestamp and appliedTimestamp are absent:
+
+    {
+     "listOfCellsForControlOutcome": [
+      {
+       "cellGlobalId": {
+        "plmnIdentity": { "mcc": "001", "mnc": "01" },
+        "nRCellIdentity": "00066C000"
+       },
+       "ranConfigurationStructuresAcceptedList": [
+        {
+         "ranConfigurationStructureName": "O-RRMPolicyRatio",
+         "oldValuesOfAttributes": {
+          "ranConfigurationStructure": {
+           "resourceType": "PRB_DL",
+           "rRMPolicyMemberList": [
+            { "plmnId": { "mcc": "001", "mnc": "01" }, "snssai": { "sst": 1 } }
+           ],
+           "rRMPolicyMaxRatio": 50,
+           "rRMPolicyMinRatio": 10,
+           "rRMPolicyDedicatedRatio": 25
+          }
+         },
+         "currentValuesOfAttributes": {
+          "ranConfigurationStructure": {
+           "resourceType": "PRB_DL",
+           "rRMPolicyMemberList": [
+            { "plmnId": { "mcc": "001", "mnc": "01" }, "snssai": { "sst": 1 } }
+           ],
+           "rRMPolicyMaxRatio": 50,
+           "rRMPolicyMinRatio": 10,
+           "rRMPolicyDedicatedRatio": 25
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
