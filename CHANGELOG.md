@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0 (2026-11-28)
+
+- Read O-RAN.WG3.TS.E2SM-CCC-R005-v08.00 and closed the three questions the
+  e2-control-applied row had left open. `currentValuesOfAttributes` means the
+  values in force: clause 9.2.1.8.2 gives the accepted list a Current Values
+  of Attributes IE and the failed list a Requested Values of Attributes IE
+  with a mandatory Cause. `ResourceType` is `PRB_DL`, `PRB_UL`, `DRB`, `RRC`
+  and does not include `PRB`, in clause 8.8.1.4 and in the JSON schema. The
+  outcome does require a `controlOutcomeFormat` wrapper, which the captured
+  object omits.
+- P3 and P5 therefore read as departures from named clauses rather than as
+  open questions. The cells and the probes are unchanged, so
+  `results/scorecard-control-outcome.json` keeps its measure-time version and
+  date; only the spec backing is new.
+- OCUDU's four-value `ResourceType` is confirmed faithful to E2SM-CCC, so it
+  is no longer carried as a possible defect.
+- Recorded the one question the document cannot close: E2SM-CCC defines a
+  narrower `resourceType` enumeration than 3GPP TS 28.541, its own
+  reference [6], which carries `PRB`.
+- The example xApp finding is filed as srsran/oran-sc-ric#90, and the
+  dedicated-ratio measurement is recorded on srsran/oran-sc-ric#82.
+
 ## 0.3.0 (2026-11-27)
 
 - Second scorecard: control outcome fidelity, with its own probes P1 to P5

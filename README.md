@@ -19,7 +19,7 @@ RIC sends an E2 control and the node acknowledges it, does the node's report
 of the outcome describe what it actually put in force? That one is not an
 at-rest edit, so it carries its own probes and its own verdict words.
 
-Status: 0.3.0. Three measured rows across the two scorecards: two at-rest
+Status: 0.4.0. Three measured rows across the two scorecards: two at-rest
 rows (27 Oct 2026) and one control outcome row (27 Nov 2026). Only measured
 targets get a row; the next ones, with the code facts already checked for
 them, are in docs/rows.md.
@@ -250,26 +250,43 @@ line 214 sets `current_values_of_attributes` from the request's new values.
 Neither field is read from the node's configuration, so the reported current
 value cannot differ from what was asked for, whatever the apply path did.
 
-### What holds whichever way the spec reads
+### Measured against the spec
 
-A maintainer's first question will be whether `currentValuesOfAttributes` is
-meant to be a reading of the node's state at all, or whether echoing the
-request back is a permitted confirmation. That is a fair question and this row
-does not settle it. O-RAN.WG3.E2SM-CCC is the document that says what the
-field means, it has not been read yet, and it is listed as open below.
+O-RAN.WG3.TS.E2SM-CCC-R005-v08.00 settles what `currentValuesOfAttributes` is
+for, in clause 9.2.1.8.2, Control Outcome Format 2. The two outcome lists
+carry different attribute IEs. The accepted list carries Old Values of
+Attributes and Current Values of Attributes, defined as "Provides the current
+attribute values". The failed list carries Old Values of Attributes and
+Requested Values of Attributes, defined as "Provides the requested attribute
+values", together with a Cause. All of those are mandatory in their own list,
+and an optional Applied Timestamp, "Time RAN configuration change was applied
+by the RAN Function", appears only in the accepted list.
 
-The row does not depend on the answer. Whatever that field is for, the
-structure was placed in `ranConfigurationStructuresAcceptedList` while the
-node had logged three microseconds earlier that it was skipping the update. A
-list named accepted is not ambiguous. So on the weakest available reading of
-`currentValuesOfAttributes`, P3 still shows a structure reported as accepted
-that the node declined to apply, with nothing in the acknowledge to tell the
-two apart.
+The spec would not need a separate IE for requested values in the failed list
+if current values were also allowed to mean requested. So current means in
+force, and the failed list with its cause is the structure the spec provides
+for a change the node declines.
+
+That makes P3 two departures rather than one open question. The node put a
+structure in `ranConfigurationStructuresAcceptedList` thirty-seven
+microseconds after logging that it was skipping the update, where the spec
+provides a failed list and a cause for exactly that case. And it populated
+`currentValuesOfAttributes` from the request, which is what the spec reserves
+for Requested Values of Attributes in the failed list.
 
 P5 stands on the same footing. The dedicated ratio is advertised as
 controllable with an outcome, the structure carrying it comes back in the
 accepted list, and `rrm_policy_config` has no field that could carry it to
 the scheduler.
+
+One more departure is visible in the same capture. In the spec's JSON schema
+`RIC-Control-Outcome` requires a `controlOutcomeFormat` property, whose value
+is a `oneOf` over `E2SM-CCC-ControlOutcomeFormat1` and
+`E2SM-CCC-ControlOutcomeFormat2`. The object captured on the wire begins at
+`listOfCellsForControlOutcome` with no `controlOutcomeFormat` around it, so it
+does not validate against that schema. The absent `receivedTimestamp` and
+`appliedTimestamp` are a different matter: both are optional in clause
+9.2.1.8.2, so their absence is conformant and is not a finding here.
 
 ### P5, the dedicated ratio
 
@@ -282,6 +299,17 @@ The DU parses the value and prints it, and the outcome reports it as a
 current value, but nothing carries it toward the scheduler. Measured on the
 dedicated-ratio probe with the ratio at 20, 80, 30 and 30 across four steps:
 each was reported back unchanged in `currentValuesOfAttributes`.
+
+Two other users report the dedicated ratio having no effect on their own
+setups through the E2SM-RC path, in
+[srsran/oran-sc-ric#82](https://github.com/srsran/oran-sc-ric/issues/82),
+where the measurement above is recorded as a comment. On OCUDU the RC path
+reaches the same end state by a different route: the ratio is parsed at
+`lib/e2/e2sm/e2sm_rc/e2sm_rc_control_action_du_executor.cpp:228`, required at
+line 277 and logged at line 293, but a search of `lib/scheduler/` for it
+returns nothing, and
+`du_ue_ric_configuration_procedure.cpp:116` copies the whole policy group in
+while lines 123 to 133 read only the minimum and maximum ratios.
 
 ### P2, the no-op
 
@@ -335,9 +363,11 @@ though it took effect.
 ### Timestamps
 
 Both `receivedTimestamp` and `appliedTimestamp` are omitted from every
-outcome in the capture. Both are optional in OCUDU's own JSON tables, at
-`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:4495` and `:3647`, so this is legal. It does
-remove the one field that could have told the RIC when a change took effect.
+outcome in the capture. Both are optional in clause 9.2.1.8.2 of the spec, and
+optional in OCUDU's own JSON tables at
+`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:4495` and `:3647`, so this is legal and is not
+a finding. It does remove the one field that could have told the RIC when a
+change took effect.
 
 ### oldValuesOfAttributes
 
@@ -346,6 +376,15 @@ it reports what the RIC claimed was there rather than what was there. In the
 capture, the outcome of a step that changed the policy from min 10 max 50 to
 min 20 max 60 reports the old values as min 20 max 60. The capture holds the
 earlier message too, so the node's two reports contradict each other.
+
+The spec gives the two directions different jobs. In the request, clause
+8.1.5 has the Near-RT RIC send Old Values of Attributes "containing the
+current attribute-value pairs" so that the E2 node can determine which
+instance of the configuration structure to modify, which makes it an instance
+selector supplied by the RIC. In the outcome, clause 9.2.1.8.2 makes Old
+Values of Attributes mandatory and defines it as providing the old attribute
+values for that structure. Echoing the request's copy back satisfies neither
+job: it tells the RIC only what the RIC already sent.
 
 ### What the probe counts as a reading
 
@@ -363,23 +402,33 @@ none for the step that was refused. The values are what matter and they are
 consistent across every copy of a given message; the reader groups by value
 rather than counting messages.
 
-## Open questions
+## What the specification settles
 
-Three things are deliberately not claimed here, because the documents or
-measurements that would settle them have not been read yet.
+The three questions this row left open are answered in
+O-RAN.WG3.TS.E2SM-CCC-R005-v08.00, which is the version OCUDU's own generated
+data types are stamped with at `include/ocudu/asn1/e2sm_ccc/e2sm_ccc.h:8`.
 
-What `currentValuesOfAttributes` is for. Whether E2SM-CCC defines it as a
-reading of the node's state or allows it to confirm the request back. The
-section above sets out what the row shows either way.
+What `currentValuesOfAttributes` is for. Clause 9.2.1.8.2 gives the accepted
+list a Current Values of Attributes IE and the failed list a Requested Values
+of Attributes IE alongside a mandatory Cause. Current means in force. The row
+section above sets out what follows from that.
 
-Whether `ResourceType` includes `PRB`. Whether O-RAN.WG3.E2SM-CCC defines the
-enumeration itself or imports the 3GPP one, which decides whether OCUDU's
-four values are a defect or a deliberate narrowing.
+Whether `ResourceType` includes `PRB`. It does not. Clause 8.8.1.4 defines
+`resourceType` as `ENUMERATED (PRB UL, PRB DL, DRB, RRC)`, and the JSON schema
+gives `ResourceType` as `["PRB_DL", "PRB_UL", "DRB", "RRC"]`. OCUDU's four
+values match the spec, so they are not a defect.
 
-Why the outcome carries no CHOICE discriminator. The object on the wire starts
-at `listOfCellsForControlOutcome`, with neither `controlOutcomeFormat` nor
-`controlOutcome-Format2` around it, and it is not yet established whether that
-is the intended encoding.
+Why the outcome carries no CHOICE discriminator. The schema does require one.
+`RIC-Control-Outcome` requires a `controlOutcomeFormat` property, a `oneOf`
+over the two outcome formats, and the captured object omits it.
+
+One question remains open, and only WG3 can close it. The spec sends the
+reader to 3GPP TS 28.541 V17.9.0, its own reference [6], clause 4.4.1 for the
+semantics of `resourceType`, while defining a narrower enumeration than that
+document does: 28.541 carries `PRB` and E2SM-CCC does not. So a node holding a
+legitimate 3GPP `RRMPolicyRatio` whose `resourceType` is `PRB` has no way to
+represent it over E2SM-CCC. Whether that narrowing is deliberate is not
+answerable from the document itself.
 
 ## Separate finding, in the example xApp library
 
@@ -401,18 +450,14 @@ resource type, so the two cannot both be right.
 OCUDU's `ResourceType` enumerated type has four values and no `PRB`:
 declared at `include/ocudu/asn1/e2sm_ccc/e2sm_ccc.h:599` and written on the
 wire as `PRB_DL`, `PRB_UL`, `DRB`, `RRC` at
-`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:1677`. A published reproduction of the 3GPP
-network resource model YANG for `RRMPolicyRatio` gives `resourceType` five
-values: `PRB`, `PRB_UL`, `PRB_DL`, `RRC` and `DRB`.
-
-Open question, not a claim: whether O-RAN.WG3.E2SM-CCC defines `ResourceType`
-itself or imports the 3GPP one. That document decides whether OCUDU's
-four-value enumeration is a defect or a deliberate narrowing. Until it is
-read, the only thing stated here is that the xApp contradicts itself within
-one message.
+`lib/asn1/e2sm_ccc/e2sm_ccc.cpp:1677`. That matches E2SM-CCC exactly, so the
+DU is right to reject `PRB`, and the xApp's line 91 is not merely inconsistent
+with line 111: it carries a value E2SM-CCC does not define. 3GPP TS 28.541
+does carry `PRB`, which is the separate narrowing recorded above.
 
 Setting line 91 to `PRB_DL` so it matches line 111 made every request decode
-and the probes above possible.
+and the probes above possible. Filed as
+[srsran/oran-sc-ric#90](https://github.com/srsran/oran-sc-ric/issues/90).
 
 ## Reproducing the e2-control-applied row
 

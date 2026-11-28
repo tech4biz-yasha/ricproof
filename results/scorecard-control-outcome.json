@@ -6,6 +6,7 @@
  "date": "2026-11-27",
  "platform": "Ubuntu 24.04.3 x86_64",
  "capture": "tcpdump on the RIC docker bridge holding 10.0.2.1",
+ "spec": "O-RAN.WG3.TS.E2SM-CCC-R005-v08.00, clause 9.2.1.8.2 for the control outcome and clause 8.8.1.4 for O-RRMPolicyRatio",
  "probes": [
   {
    "name": "valid_change",
@@ -59,7 +60,7 @@
     "unsatisfiable": {
      "status": "DIVERGED",
      "verdict": "diverged",
-     "detail": "node logged \"Skipping update\" then reported the pair as accepted",
+     "detail": "node logged \"Skipping update\" then reported the pair in the accepted list with current values taken from the request; clause 9.2.1.8.2 provides a failed list with a cause for this case",
      "probe_version": 1
     },
     "out_of_range": {
@@ -71,7 +72,7 @@
     "unbacked_attribute": {
      "status": "DIVERGED",
      "verdict": "diverged",
-     "detail": "reported as a current value; rrm_policy_config has no field to carry it",
+     "detail": "reported as a current value; rrm_policy_config has no field to carry it; clause 9.2.1.8.2 defines current values as the values in force",
      "probe_version": 1
     }
    }
