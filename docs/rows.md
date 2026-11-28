@@ -70,8 +70,10 @@ download and discovery endpoints.
   and `registry.register` straight from SDL with no node check, the purge in
   `ReadE2ConfigurationFromRnib()` only fires for node ids already present in
   `NbIdMap`, `isNodeBActive` consults `ConnectionStatus` alone,
-  `SubscriptionInfo` carries no timestamp, and `IsMergeable` in
-  `pkg/control/subscription.go` tests only validity, RAN name, event trigger
-  bytes and action count. The same row against a RIC carrying more than one
-  submgr replica is still to do. Not an at-rest edit either, so it carries
-  its own scorecard and its own verdict words.
+  `SubscriptionInfo` in `pkg/control/sdl_e2SubsDb.go` carries no timestamp,
+  and `IsMergeable` in `pkg/control/subscription.go` compares validity, RAN
+  name, the event trigger definition bytes and every action setup, but
+  nothing about whether the E2 instance the record names still exists. The
+  same row against a RIC carrying more than one submgr replica is still to
+  do. Not an at-rest edit either, so it carries its own scorecard and its
+  own verdict words.
