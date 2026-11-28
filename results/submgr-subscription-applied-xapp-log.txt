@@ -1,0 +1,20 @@
+xApp-side evidence, kpm_mon_xapp.py console output.
+Indications are counted, not reproduced.
+
+===== r4-xapp1 (r4-xapp1.log) =====
+total lines: 2104
+RIC Indication Received count: 300
+-- the xApp's own lines --
+1795873318692 173/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+Successfully subscribed with Subscription ID:  3MjoQEx93GUdl3ls2f9UJm76tU0
+Received Subscription ID to E2EventInstanceId mapping: 3MjoQEx93GUdl3ls2f9UJm76tU0 -> 1
+-- first indication, verbatim --
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 1, KPM Report Style: 1
+-- 3 own line(s) kept --
+
+===== r4-xapp2 (r4-xapp2.log) =====
+total lines: 1
+RIC Indication Received count: 0
+-- the xApp's own lines --
+1795874296539 186/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+-- 1 own line(s) kept --

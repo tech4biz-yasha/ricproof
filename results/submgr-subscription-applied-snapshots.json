@@ -1,0 +1,516 @@
+{
+ "p1-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MizkJU0NMSyFVYm3Chrolk1X5N": {
+     "Created": "2026-11-28 06:45:17.591",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MizkJU0NMSyFVYm3Chrolk1X5N": {
+    "Created": "2026-11-28 06:45:17.591",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "p1-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MizkJU0NMSyFVYm3Chrolk1X5N": {
+     "Created": "2026-11-28 06:45:17.591",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MizkJU0NMSyFVYm3Chrolk1X5N": {
+    "Created": "2026-11-28 06:45:17.591",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "p2-during-disconnect.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {}
+  },
+  "rest_subscriptions": {},
+  "xapps": null
+ },
+ "p3-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+     "Created": "2026-11-28 06:54:19.432",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+    "Created": "2026-11-28 06:54:19.432",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "p3-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+     "Created": "2026-11-28 06:54:19.432",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+    "Created": "2026-11-28 06:54:19.432",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "p4-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+     "Created": "2026-11-28 06:54:19.432",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    },
+    "3MjZFyxdG5GuQS04B6CPHnMLcUA": {
+     "Created": "2026-11-28 11:37:17.924",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+    "Created": "2026-11-28 06:54:19.432",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   },
+   "3MjZFyxdG5GuQS04B6CPHnMLcUA": {
+    "Created": "2026-11-28 11:37:17.924",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "p4-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+     "Created": "2026-11-28 06:54:19.432",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mj0qUX1vVGuL32EGpEP3sUGCAO": {
+    "Created": "2026-11-28 06:54:19.432",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r2-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mjb3hBsiVkweEPRWn2nK6HrbD1": {
+     "Created": "2026-11-28 11:52:06.454",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mjb3hBsiVkweEPRWn2nK6HrbD1": {
+    "Created": "2026-11-28 11:52:06.454",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r2-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3Mjb3hBsiVkweEPRWn2nK6HrbD1": {
+     "Created": "2026-11-28 11:52:06.454",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3Mjb3hBsiVkweEPRWn2nK6HrbD1": {
+    "Created": "2026-11-28 11:52:06.454",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r2-reset.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {}
+  },
+  "rest_subscriptions": {},
+  "xapps": null
+ },
+ "r3-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MjjeRaiqNXX4DYlklzsiAEm8Ie": {
+     "Created": "2026-11-28 13:02:45.708",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MjjeRaiqNXX4DYlklzsiAEm8Ie": {
+    "Created": "2026-11-28 13:02:45.708",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r3-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MjjeRaiqNXX4DYlklzsiAEm8Ie": {
+     "Created": "2026-11-28 13:02:45.708",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MjjeRaiqNXX4DYlklzsiAEm8Ie": {
+    "Created": "2026-11-28 13:02:45.708",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r3-clean.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {}
+  },
+  "rest_subscriptions": {},
+  "xapps": null
+ },
+ "r4-absorbed.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+     "Created": "2026-11-28 13:41:59.796",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    },
+    "3MjqP9jIvjRvkwLmAT7X11CWfmG": {
+     "Created": "2026-11-28 13:58:17.644",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+    "Created": "2026-11-28 13:41:59.796",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   },
+   "3MjqP9jIvjRvkwLmAT7X11CWfmG": {
+    "Created": "2026-11-28 13:58:17.644",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r4-before.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+     "Created": "2026-11-28 13:41:59.796",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+    "Created": "2026-11-28 13:41:59.796",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ },
+ "r4-stale.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+     "Created": "2026-11-28 13:41:59.796",
+     "InstanceIds": [
+      1
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3MjoQEx93GUdl3ls2f9UJm76tU0": {
+    "Created": "2026-11-28 13:41:59.796",
+    "InstanceIds": [
+     1
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
+ }
+}

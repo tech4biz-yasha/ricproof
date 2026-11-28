@@ -61,3 +61,17 @@ download and discovery endpoints.
   RIC i-release; the result is the second scorecard in the README. The same
   row against OpenAirInterface is still to do. Not an at-rest edit, so it
   carries its own scorecard and its own verdict words.
+- submgr-subscription-applied: a subscription the near-RT RIC reports as
+  existing versus a subscription the E2 node actually holds. Measured 28 Nov
+  2026 on O-RAN SC ric-plt-submgr 0.10.1 against the same OCUDU gNB over
+  E2SM-KPM; the result is the third scorecard in the README. Code facts at
+  0.10.1: `pkg/control/control.go` calls `e2IfState.Init()` and then
+  `ReadE2Subscriptions()` on startup, the restore assigns `registry.subIds`
+  and `registry.register` straight from SDL with no node check, the purge in
+  `ReadE2ConfigurationFromRnib()` only fires for node ids already present in
+  `NbIdMap`, `isNodeBActive` consults `ConnectionStatus` alone,
+  `SubscriptionInfo` carries no timestamp, and `IsMergeable` in
+  `pkg/control/subscription.go` tests only validity, RAN name, event trigger
+  bytes and action count. The same row against a RIC carrying more than one
+  submgr replica is still to do. Not an at-rest edit either, so it carries
+  its own scorecard and its own verdict words.

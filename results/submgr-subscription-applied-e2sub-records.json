@@ -1,0 +1,62 @@
+{
+ "r4-e2sub-absorbed.json": [
+  {
+   "ActionAdmittedList.Items": [
+    {
+     "ActionId": 1
+    }
+   ],
+   "DeleteFromDb": false,
+   "Meid.RanName": "gnbd_001_001_00019b_0",
+   "OngoingDelCount": 0,
+   "OngoingReqCount": 0,
+   "RMRRouteCreated": false,
+   "ReqId.Id": 1234,
+   "ReqId.InstanceId": 1,
+   "RetryFromXapp": false,
+   "SubReqMsg.ActionSetupCount": 1,
+   "SubReqMsg.FunctionId": 2,
+   "SubRespRcvd": true
+  }
+ ],
+ "r4-e2sub-live.json": [
+  {
+   "ActionAdmittedList.Items": [
+    {
+     "ActionId": 1
+    }
+   ],
+   "DeleteFromDb": false,
+   "Meid.RanName": "gnbd_001_001_00019b_0",
+   "OngoingDelCount": 0,
+   "OngoingReqCount": 0,
+   "RMRRouteCreated": true,
+   "ReqId.Id": 1234,
+   "ReqId.InstanceId": 1,
+   "RetryFromXapp": false,
+   "SubReqMsg.ActionSetupCount": 1,
+   "SubReqMsg.FunctionId": 2,
+   "SubRespRcvd": true
+  }
+ ],
+ "r4-e2sub-stale.json": [
+  {
+   "ActionAdmittedList.Items": [
+    {
+     "ActionId": 1
+    }
+   ],
+   "DeleteFromDb": false,
+   "Meid.RanName": "gnbd_001_001_00019b_0",
+   "OngoingDelCount": 0,
+   "OngoingReqCount": 0,
+   "RMRRouteCreated": false,
+   "ReqId.Id": 1234,
+   "ReqId.InstanceId": 1,
+   "RetryFromXapp": false,
+   "SubReqMsg.ActionSetupCount": 1,
+   "SubReqMsg.FunctionId": 2,
+   "SubRespRcvd": true
+  }
+ ]
+}

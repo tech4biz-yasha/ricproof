@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.0 (2026-11-28)
+
+- Added a third scorecard, subscription state fidelity, and the
+  submgr-subscription-applied row measured on O-RAN SC ric-plt-submgr 0.10.1
+  against an OCUDU gNB. Four cells: P1 retained and P2 purged are controls and
+  both came back correct, P3 stale, P4 absorbed.
+- P3: with submgr stopped, E2 node restarts go unnoticed, so submgr restores
+  the subscription from SDL and reports the node connected while the node
+  holds nothing. Reproduced three times; in the published session submgr was
+  absent for 565 seconds and the node was started twice inside that window.
+- P4: a fresh subscribe from the same endpoint is bound to the stale E2
+  instance and reported successful, with no request reaching the node, so an
+  xApp cannot recover by re-subscribing. The xApp logged zero indications
+  against 300 for the same xApp and the same node beforehand.
+- Characterised what a restored record carries: the node's old subscription
+  response is intact, including the admitted action, which is why the merge
+  test accepts the second subscribe. `RMRRouteCreated` is the one field that
+  differs, false on a restored record against true on a live one.
+- Recorded the recovery path: submgr's admin delete route clears the record
+  after the node answers both delete requests with a subscription delete
+  failure.
+- Added `experiments/submgr_subscription_audit.py`,
+  `experiments/submgr_row_trim.py` and `experiments/submgr-row-runbook.md`.
+- Three method fixes worth carrying forward, all found by checking our own
+  artifacts rather than the result: the DU log is truncated on each gNB start
+  so each phase needs its own copy taken in the gap; the gNB needs
+  `radio_level: warning` and `e2ap_level: debug`, or the E2 lines are either
+  pushed out of a capped log or suppressed outright; and the ZMQ link needs
+  the gNB and the UE restarted together or the UE will not attach.
+
 ## 0.4.0 (2026-11-28)
 
 - Read O-RAN.WG3.TS.E2SM-CCC-R005-v08.00 and closed the three questions the

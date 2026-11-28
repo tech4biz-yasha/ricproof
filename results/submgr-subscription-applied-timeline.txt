@@ -1,0 +1,13 @@
+Operator actions, recorded in UTC as each one was run.
+This is a record of what was done to the system, not
+output from any component. Every component timestamp
+quoted in the row comes from the DU or submgr logs.
+
+===== r4-timeline.txt =====
+2026-11-28T13:47:16 submgr stopped
+2026-11-28T13:47:19 gnb killed
+2026-11-28T13:48:49 gnb instance B started
+2026-11-28T13:55:27 gnb instance C started
+2026-11-28T13:56:41 submgr started
+2026-11-28T13:58:15 xapp1 SIGKILLed, no unsubscribe sent
+2026-11-28T13:58:45 xapp2 started

@@ -1,0 +1,161 @@
+DU-side evidence, OCUDU gNB, E2 lines only.
+
+===== p1-gnb (p1-gnb.log) =====
+2026-11-27T18:06:12.726664 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-27T18:06:12.726669 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-27T18:06:12.726849 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-27T18:06:12.726887 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-27T18:06:12.726931 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-27T18:06:12.726948 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-27T18:06:12.727002 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-27T18:06:12.727003 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-27T18:06:12.727004 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-27T18:06:12.727005 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-27T18:06:12.729177 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=0
+2026-11-27T18:06:12.729179 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-27T18:06:12.729185 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-27T18:06:12.729186 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-27T18:06:12.729186 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-27T18:06:12.729187 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+2026-11-28T06:45:17.593777 [E2-DU   ] [I] Received RIC Subscription Request
+2026-11-28T06:45:17.593779 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" initialized
+2026-11-28T06:45:17.593835 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" finalized
+-- 19 line(s) kept --
+
+===== p2-gnb (p2-gnb.log) =====
+2026-11-28T06:51:55.962757 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T06:51:55.962761 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T06:51:55.962946 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T06:51:55.962977 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T06:51:55.963012 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T06:51:55.963027 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T06:51:55.963086 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T06:51:55.963087 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T06:51:55.963088 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T06:51:55.963089 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T06:51:55.964831 [E2-DU   ] [I] E2AP msg, "unsuccessfulOutcome.E2setupFailure", transaction id=0
+2026-11-28T06:51:55.964834 [E2-DU   ] [I] "E2AP Setup Procedure" failed. RIC E2AP cause: "control-processing-overload". Reinitiating in 60s (1/5).
+2026-11-28T06:52:55.967096 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=1
+2026-11-28T06:52:55.967099 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T06:52:55.967106 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T06:52:55.967107 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T06:52:55.967108 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T06:52:55.967110 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+-- 18 line(s) kept --
+
+===== r2-delete-gnb (r2-delete-gnb.log) =====
+2026-11-28T11:54:52.425085 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T11:54:52.425088 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T11:54:52.425307 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T11:54:52.425346 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T11:54:52.425398 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T11:54:52.425419 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T11:54:52.425493 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T11:54:52.425494 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T11:54:52.425496 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T11:54:52.425496 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T11:54:52.427322 [E2-DU   ] [I] E2AP msg, "unsuccessfulOutcome.E2setupFailure", transaction id=0
+2026-11-28T11:54:52.427325 [E2-DU   ] [I] "E2AP Setup Procedure" failed. RIC E2AP cause: "control-processing-overload". Reinitiating in 60s (1/5).
+2026-11-28T11:55:52.428704 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=1
+2026-11-28T11:55:52.428708 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T11:55:52.428715 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T11:55:52.428715 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T11:55:52.428716 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T11:55:52.428717 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+2026-11-28T12:10:25.725330 [E2-DU   ] [I] Received RIC Subscription Delete Request
+2026-11-28T12:10:25.725331 [E2-DU   ] [D] "E2AP Subscription Delete Procedure" initialized
+2026-11-28T12:10:25.725370 [E2-DU   ] [I] E2AP: Sending subscription delete failure
+2026-11-28T12:10:25.725372 [E2-DU   ] [D] "E2AP Subscription Delete Procedure" finalized
+2026-11-28T12:10:27.725702 [E2-DU   ] [I] Received RIC Subscription Delete Request
+2026-11-28T12:10:27.725704 [E2-DU   ] [D] "E2AP Subscription Delete Procedure" initialized
+2026-11-28T12:10:27.725735 [E2-DU   ] [I] E2AP: Sending subscription delete failure
+2026-11-28T12:10:27.725735 [E2-DU   ] [D] "E2AP Subscription Delete Procedure" finalized
+-- 26 line(s) kept --
+
+===== r3-1-before-gnb (r3-1-before-gnb.log) =====
+2026-11-28T12:57:04.639839 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T12:57:04.639842 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T12:57:04.640035 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T12:57:04.640065 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T12:57:04.640118 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T12:57:04.640133 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T12:57:04.640181 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T12:57:04.640183 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T12:57:04.640184 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T12:57:04.640185 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T12:57:04.641845 [E2-DU   ] [I] E2AP msg, "unsuccessfulOutcome.E2setupFailure", transaction id=0
+2026-11-28T12:57:04.641847 [E2-DU   ] [I] "E2AP Setup Procedure" failed. RIC E2AP cause: "control-processing-overload". Reinitiating in 60s (1/5).
+2026-11-28T12:58:04.643379 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=1
+2026-11-28T12:58:04.643384 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T12:58:04.643394 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T12:58:04.643395 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T12:58:04.643396 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T12:58:04.643398 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+2026-11-28T13:02:45.710231 [E2-DU   ] [I] Received RIC Subscription Request
+2026-11-28T13:02:45.710233 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" initialized
+2026-11-28T13:02:45.710303 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" finalized
+-- 21 line(s) kept --
+
+===== r3-2-after-gnb (r3-2-after-gnb.log) =====
+2026-11-28T13:03:57.629478 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T13:03:57.629481 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T13:03:57.629722 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T13:03:57.629763 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:03:57.629824 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:03:57.629842 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:03:57.629927 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T13:03:57.629929 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T13:03:57.629930 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T13:03:57.629931 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T13:03:57.631646 [E2-DU   ] [I] E2AP msg, "unsuccessfulOutcome.E2setupFailure", transaction id=0
+2026-11-28T13:03:57.631650 [E2-DU   ] [I] "E2AP Setup Procedure" failed. RIC E2AP cause: "control-processing-overload". Reinitiating in 60s (1/5).
+2026-11-28T13:04:57.634705 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=1
+2026-11-28T13:04:57.634709 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T13:04:57.634718 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:04:57.634719 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:04:57.634720 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:04:57.634722 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+-- 18 line(s) kept --
+
+===== r4-1-before-gnb (r4-1-before-gnb.log) =====
+2026-11-28T13:35:10.378736 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T13:35:10.378739 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T13:35:10.378933 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T13:35:10.378968 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:35:10.379007 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:35:10.379022 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:35:10.379071 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T13:35:10.379072 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T13:35:10.379074 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T13:35:10.379074 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T13:35:10.381893 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=0
+2026-11-28T13:35:10.381897 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T13:35:10.381902 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:35:10.381904 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:35:10.381905 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:35:10.381906 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+2026-11-28T13:41:59.798539 [E2-DU   ] [I] Received RIC Subscription Request
+2026-11-28T13:41:59.798541 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" initialized
+2026-11-28T13:41:59.798603 [E2-DU   ] [D] "E2AP Subscription Setup Procedure" finalized
+-- 19 line(s) kept --
+
+===== r4-2-absorb-gnb (r4-2-absorb-gnb.log) =====
+2026-11-28T13:55:13.616574 [E2-DU   ] [I] "RIC Connection Setup Routine" started.
+2026-11-28T13:55:13.616577 [E2-DU   ] [D] Trying to establish E2 connection to Near-RT RIC (configured addrs 10.0.2.10, port 36421)...
+2026-11-28T13:55:13.616787 [E2-DU   ] [I] E2: Connection to Near-RT-RIC on 10.0.2.10:36421 established
+2026-11-28T13:55:13.616821 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:55:13.616866 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:55:13.616883 [E2-DU   ] [I] Generate RAN function definition for OID: 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:55:13.616937 [E2-DU   ] [D] E2 Setup: node component config [0] interface_type=3 req_bytes=192 resp_bytes=53
+2026-11-28T13:55:13.616938 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.2.2.2 to candidate list under RAN Function ID 2
+2026-11-28T13:55:13.616939 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.1.2.3 to candidate list under RAN Function ID 3
+2026-11-28T13:55:13.616940 [E2-DU   ] [I] Added RAN function OID 1.3.6.1.4.1.53148.1.6.2.4 to candidate list under RAN Function ID 4
+2026-11-28T13:55:13.618595 [E2-DU   ] [I] E2AP msg, "unsuccessfulOutcome.E2setupFailure", transaction id=0
+2026-11-28T13:55:13.618598 [E2-DU   ] [I] "E2AP Setup Procedure" failed. RIC E2AP cause: "control-processing-overload". Reinitiating in 60s (1/5).
+2026-11-28T13:56:14.710775 [E2-DU   ] [I] E2AP msg, "successfulOutcome.E2setupResponse", transaction id=1
+2026-11-28T13:56:14.710779 [E2-DU   ] [I] E2 Setup procedure successful.
+2026-11-28T13:56:14.710786 [E2-DU   ] [I] Added supported RAN function with id 2 and OID 1.3.6.1.4.1.53148.1.2.2.2
+2026-11-28T13:56:14.710787 [E2-DU   ] [I] Added supported RAN function with id 3 and OID 1.3.6.1.4.1.53148.1.1.2.3
+2026-11-28T13:56:14.710788 [E2-DU   ] [I] Added supported RAN function with id 4 and OID 1.3.6.1.4.1.53148.1.6.2.4
+2026-11-28T13:56:14.710789 [E2-DU   ] [I] "RIC Connection Setup Routine" finished successfully.
+-- 18 line(s) kept --

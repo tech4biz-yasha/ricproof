@@ -1,0 +1,92 @@
+{
+ "suite": "ricproof",
+ "version": "0.5.0",
+ "scorecard": "subscription-state-fidelity",
+ "method": "subscription state fidelity probes P1 to P4; verdict words defined in the README",
+ "date": "2026-11-28",
+ "platform": "Ubuntu 24.04.3 x86_64",
+ "detection_channels": [
+  "what submgr claims, from its own REST audit interface at /ric/v1/restsubscriptions, /ric/v1/get_e2node_rest_subscriptions/{ranName} and /ric/v1/get_e2subscriptions/{restId}",
+  "what the node received, from the DU log line \"Received RIC Subscription Request\" at lib/e2/common/e2_impl.cpp:79, counted per gNB instance because that log is truncated on each start",
+  "whether KPM indications reach the xApp, from the xApp's own console output"
+ ],
+ "reading_rule": "a cell counts only when all three channels agree; disagreement is error, not a finding",
+ "probes": [
+  {
+   "name": "submgr_restart_node_up",
+   "label": "P1",
+   "version": 1,
+   "control": true,
+   "expected": "retained",
+   "description": "Restart the subscription manager while the E2 node stays up."
+  },
+  {
+   "name": "node_restart_submgr_up",
+   "label": "P2",
+   "version": 1,
+   "control": true,
+   "expected": "purged",
+   "description": "Restart the E2 node while the subscription manager stays up."
+  },
+  {
+   "name": "node_restart_submgr_down",
+   "label": "P3",
+   "version": 1,
+   "control": false,
+   "description": "Restart the E2 node while the subscription manager is stopped, then start the subscription manager."
+  },
+  {
+   "name": "resubscribe_after_stale",
+   "label": "P4",
+   "version": 1,
+   "control": false,
+   "description": "With a stale record in place, subscribe again from the same endpoint with the same request."
+  }
+ ],
+ "rows": [
+  {
+   "tool": "submgr-subscription-applied",
+   "measured_on": "O-RAN SC ric-plt-submgr 0.10.1 in the near-RT RIC i-release via oran-sc-ric 621ade26251f69a4ad079ba98bb708d8e5aeeb98, against OCUDU gNB 19ac0af9e750bae8903351130b603347ee490c6d over E2SM-KPM RAN function 2 report style 1, metric DRB.UEThpDl",
+   "detection_point": "submgr's own REST audit interface, checked against the DU log and the xApp",
+   "sessions": 4,
+   "repeats": {
+    "node_restart_submgr_down": 3,
+    "resubscribe_after_stale": 2
+   },
+   "published_run": "run 4, 2026-11-28, the session with all three channels captured for every cell",
+   "submgr_absence_s": 565,
+   "submgr_absence_window": "13:47:16 to 13:56:41 UTC, per results/submgr-subscription-applied-timeline.txt; the node was started twice inside it",
+   "cells": {
+    "submgr_restart_node_up": {
+     "status": "RETAINED",
+     "verdict": "retained",
+     "detail": "record survived the restart and the node still held the subscription; correct, and it confirms the SDL restore path is live",
+     "probe_version": 1
+    },
+    "node_restart_submgr_up": {
+     "status": "PURGED",
+     "verdict": "purged",
+     "detail": "every node restart submgr witnessed produced a DISCONNECTED notification followed by Registry: DeleteAllE2Subscriptions(); observed six times, at 06:51:49, 11:45:49, 12:48:27, 12:51:31, 12:56:58 and 13:07:28 UTC",
+     "probe_version": 1
+    },
+    "node_restart_submgr_down": {
+     "status": "STALE",
+     "verdict": "stale",
+     "detail": "submgr logged no disconnect between the subscription at 13:41:59 and the restore at 13:56:41 despite two node restarts inside that window, then restored the record from SDL and reported the node connected; the live instance's log carries zero subscription requests across its whole life",
+     "probe_version": 1
+    },
+    "resubscribe_after_stale": {
+     "status": "ABSORBED",
+     "verdict": "absorbed",
+     "detail": "the second subscribe at 13:58:17 was given a new REST id bound to the same absent E2 instance and reported successful with an empty error cause; submgr wrote only WriteRESTSubscriptionToDb and no WriteSubscriptionToDb, no request reached the node, and the xApp logged zero indications against 300 for the same xApp and the same node before it restarted",
+     "probe_version": 1
+    }
+   },
+   "incidental": {
+    "RMRRouteCreated": "true on a live record, false on both the restored record and the record the absorbed subscribe was bound to; see results/submgr-subscription-applied-e2sub-records.json",
+    "recovery": "submgr's admin route DELETE /ric/v1/delete_all_e2node_subscriptions/{ranName} clears the record: the node answered both delete requests with \"E2AP: Sending subscription delete failure\", at 12:10:25 and 12:10:27 UTC, and submgr removed its own record at 12:10:29 regardless",
+    "e2_setup_rejection": "the RIC rejected the first E2 setup with control-processing-overload after most node restarts and the node succeeded on its 60 second retry; not investigated"
+   }
+  }
+ ]
+}

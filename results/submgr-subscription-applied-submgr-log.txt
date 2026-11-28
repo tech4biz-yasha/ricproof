@@ -1,0 +1,115 @@
+submgr-side evidence, ric-plt-submgr 0.10.1.
+Times are UTC as logged by submgr.
+
+===== r4-submgr (r4-submgr.log) =====
+2026-11-28T06:44:33 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T06:44:33 | DEBUG | readSubsFromDb= true
+2026-11-28T06:44:33 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T06:45:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MizkJU0NMSyFVYm3Chrolk1X5N
+2026-11-28T06:45:17 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T06:45:17 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T06:45:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MizkJU0NMSyFVYm3Chrolk1X5N
+2026-11-28T06:45:17 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=1, transxapp(trans(0/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3MizkJU0NMSyFVYm3Chrolk1X5N)/0)
+2026-11-28T06:45:17 | DEBUG | Releasing transaction duplicate blocker for 3MizkJU0NMSyFVYm3Chrolk1X5N, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T06:45:17 | DEBUG | Storing md5sum for a processed request for restSubsId 3MizkJU0NMSyFVYm3Chrolk1X5N md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T06:47:01 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T06:47:01 | DEBUG | readSubsFromDb= true
+2026-11-28T06:47:01 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T06:51:49 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T06:51:49 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T06:51:49 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T06:51:49 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T06:51:49 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T06:52:55 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T06:52:55 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T06:54:19 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3Mj0qUX1vVGuL32EGpEP3sUGCAO
+2026-11-28T06:54:19 | DEBUG | WriteSubscriptionToDb() subId = 2
+2026-11-28T06:54:19 | DEBUG | WriteSubscriptionToDb() subId = 2
+2026-11-28T06:54:19 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3Mj0qUX1vVGuL32EGpEP3sUGCAO
+2026-11-28T06:54:19 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=2, transxapp(trans(0/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3Mj0qUX1vVGuL32EGpEP3sUGCAO)/0)
+2026-11-28T06:54:19 | DEBUG | Releasing transaction duplicate blocker for 3Mj0qUX1vVGuL32EGpEP3sUGCAO, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T06:54:19 | DEBUG | Storing md5sum for a processed request for restSubsId 3Mj0qUX1vVGuL32EGpEP3sUGCAO md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T11:29:54 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T11:29:54 | DEBUG | readSubsFromDb= true
+2026-11-28T11:29:54 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T11:37:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjZFyxdG5GuQS04B6CPHnMLcUA
+2026-11-28T11:37:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjZFyxdG5GuQS04B6CPHnMLcUA
+2026-11-28T11:37:17 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=2, transxapp(trans(0/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3MjZFyxdG5GuQS04B6CPHnMLcUA)/0)
+2026-11-28T11:37:17 | DEBUG | Releasing transaction duplicate blocker for 3MjZFyxdG5GuQS04B6CPHnMLcUA, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T11:37:17 | DEBUG | Storing md5sum for a processed request for restSubsId 3MjZFyxdG5GuQS04B6CPHnMLcUA md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T11:45:49 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T11:45:49 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T11:45:49 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T11:46:54 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T11:46:54 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T11:52:06 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3Mjb3hBsiVkweEPRWn2nK6HrbD1
+2026-11-28T11:52:06 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T11:52:06 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T11:52:06 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3Mjb3hBsiVkweEPRWn2nK6HrbD1
+2026-11-28T11:52:06 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=1, transxapp(trans(2/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3Mjb3hBsiVkweEPRWn2nK6HrbD1)/0)
+2026-11-28T11:52:06 | DEBUG | Releasing transaction duplicate blocker for 3Mjb3hBsiVkweEPRWn2nK6HrbD1, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T11:52:06 | DEBUG | Storing md5sum for a processed request for restSubsId 3Mjb3hBsiVkweEPRWn2nK6HrbD1 md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T11:56:31 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T11:56:31 | DEBUG | readSubsFromDb= true
+2026-11-28T11:56:31 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T12:10:29 | DEBUG | Subscription route delete RemoveSubscriptionFromDb
+2026-11-28T12:10:29 | DEBUG | Deleteting instanceId = 1
+2026-11-28T12:10:29 | ERROR | Attempted to delete a cached md5sum f789fad04101076c20c609d30d7100b4, but the value was not found
+2026-11-28T12:10:29 | DEBUG | Registry: Deleted REST subscription successfully. restSubId=3Mjb3hBsiVkweEPRWn2nK6HrbD1, subscriptionCount=0
+2026-11-28T12:48:27 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T12:48:27 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:48:27 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T12:48:27 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T12:48:27 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:49:32 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T12:49:32 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:51:31 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T12:51:31 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:51:31 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T12:51:31 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T12:51:31 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:52:36 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T12:52:36 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:56:58 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T12:56:58 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T12:56:58 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T12:58:04 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T12:58:04 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T13:02:45 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjjeRaiqNXX4DYlklzsiAEm8Ie
+2026-11-28T13:02:45 | DEBUG | WriteSubscriptionToDb() subId = 2
+2026-11-28T13:02:45 | DEBUG | WriteSubscriptionToDb() subId = 2
+2026-11-28T13:02:45 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjjeRaiqNXX4DYlklzsiAEm8Ie
+2026-11-28T13:02:45 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=2, transxapp(trans(2/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3MjjeRaiqNXX4DYlklzsiAEm8Ie)/0)
+2026-11-28T13:02:45 | DEBUG | Releasing transaction duplicate blocker for 3MjjeRaiqNXX4DYlklzsiAEm8Ie, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T13:02:45 | DEBUG | Storing md5sum for a processed request for restSubsId 3MjjeRaiqNXX4DYlklzsiAEm8Ie md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T13:05:36 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T13:05:36 | DEBUG | readSubsFromDb= true
+2026-11-28T13:05:36 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T13:07:28 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_DISCONNECTED
+2026-11-28T13:07:28 | DEBUG | E2 DISCONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T13:07:28 | DEBUG | Registry: DeleteAllE2Subscriptions()
+2026-11-28T13:35:10 | DEBUG | SDL notification received from channel=RAN_CONNECTION_STATUS_CHANGE, event=gnbd_001_001_00019b_0_CONNECTED
+2026-11-28T13:35:10 | DEBUG | E2 CONNECTED. NbId=gnbd_001_001_00019b_0
+2026-11-28T13:41:59 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjoQEx93GUdl3ls2f9UJm76tU0
+2026-11-28T13:41:59 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T13:41:59 | DEBUG | WriteSubscriptionToDb() subId = 1
+2026-11-28T13:41:59 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjoQEx93GUdl3ls2f9UJm76tU0
+2026-11-28T13:41:59 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=1, transxapp(trans(0/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3MjoQEx93GUdl3ls2f9UJm76tU0)/0)
+2026-11-28T13:41:59 | DEBUG | Releasing transaction duplicate blocker for 3MjoQEx93GUdl3ls2f9UJm76tU0, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T13:41:59 | DEBUG | Storing md5sum for a processed request for restSubsId 3MjoQEx93GUdl3ls2f9UJm76tU0 md5sum f789fad04101076c20c609d30d7100b4
+2026-11-28T13:56:41 | DEBUG | E2 connection CONNECTED: gnbd_001_001_00019b_0
+2026-11-28T13:56:41 | DEBUG | readSubsFromDb= true
+2026-11-28T13:56:41 | DEBUG | ReadRESTSubscriptions()
+2026-11-28T13:58:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjqP9jIvjRvkwLmAT7X11CWfmG
+2026-11-28T13:58:17 | DEBUG | WriteRESTSubscriptionToDb() restSubId = 3MjqP9jIvjRvkwLmAT7X11CWfmG
+2026-11-28T13:58:17 | DEBUG | Sending successful REST notification: ErrorCause: , ErrorSource:E2Node, TimeoutType:, to Endpoint=10.0.2.20:8092, XappEventInstanceID=1234, E2EventInstanceID=1, transxapp(trans(0/meid(RanName=gnbd_001_001_00019b_0))/transkey(10.0.2.20:4562/3MjqP9jIvjRvkwLmAT7X11CWfmG)/0)
+2026-11-28T13:58:17 | DEBUG | Releasing transaction duplicate blocker for 3MjqP9jIvjRvkwLmAT7X11CWfmG, md5sum : f789fad04101076c20c609d30d7100b4
+
+2026-11-28T13:58:17 | DEBUG | Storing md5sum for a processed request for restSubsId 3MjqP9jIvjRvkwLmAT7X11CWfmG md5sum f789fad04101076c20c609d30d7100b4
+-- 103 line(s) kept --

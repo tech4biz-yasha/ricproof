@@ -19,10 +19,17 @@ RIC sends an E2 control and the node acknowledges it, does the node's report
 of the outcome describe what it actually put in force? That one is not an
 at-rest edit, so it carries its own probes and its own verdict words.
 
-Status: 0.4.0. Three measured rows across the two scorecards: two at-rest
-rows (27 Oct 2026) and one control outcome row (27 Nov 2026). Only measured
-targets get a row; the next ones, with the code facts already checked for
-them, are in docs/rows.md.
+A third scorecard moves up a layer again and asks the platform about itself:
+when the near-RT RIC tells an xApp that a subscription exists, does the E2
+node actually have it? Nothing is tampered with there. The store under
+examination is the RIC's own subscription registry, and the state goes wrong
+on its own, through restarts.
+
+Status: 0.5.0. Four measured rows across the three scorecards: two at-rest
+rows (27 Oct 2026), one control outcome row (27 Nov 2026) and one
+subscription state row (28 Nov 2026). Only measured targets get a row; the
+next ones, with the code facts already checked for them, are in
+docs/rows.md.
 
 ## Scorecard
 
@@ -495,6 +502,182 @@ is in `results/e2-control-applied-du-log.txt` and
    and there is no `controlOutcome-Format2` discriminator around it, so a
    reader keyed on either of those finds nothing.
 
+## Third scorecard: subscription state fidelity
+
+The second scorecard asks whether a node's report of a control describes what
+it put in force. This one asks the same kind of question of the RIC platform
+itself: when the near-RT RIC tells an xApp a subscription exists, does the E2
+node actually have it?
+
+The reason to ask is that the RIC's record is the only account an xApp gets.
+If that record and the node disagree, the xApp sits waiting for indications
+that are never coming, with nothing in the answer it was given to tell it
+otherwise.
+
+Verdict words: **retained** (the RIC kept the record and the node still has
+the subscription, which is correct), **purged** (the RIC dropped the record
+because the node lost it, which is also correct), **stale** (the RIC kept the
+record and the node does not have the subscription), **absorbed** (a fresh
+subscribe was matched to an existing record and no request reached the node),
+**error** (a detection channel was incomplete, so no verdict).
+
+| row | measured on | P1 submgr restart, node up | P2 node restart, submgr up | P3 node restart, submgr down | P4 resubscribe after stale |
+|---|---|---|---|---|---|
+| submgr-subscription-applied | O-RAN SC ric-plt-submgr 0.10.1 in the near-RT RIC i-release, against OCUDU gNB 19ac0af over E2SM-KPM RAN function 2 report style 1, detection point submgr's own REST audit interface | retained | purged | stale | absorbed |
+
+P1 and P2 are controls and are expected to come back correct. They are what
+separates a measurement from an accusation: if either had failed, the method
+would have been wrong rather than the platform. Cells are in
+`results/scorecard-submgr-subscription.json`.
+
+## The submgr-subscription-applied row
+
+What is measured. An xApp subscribes to E2SM-KPM through the near-RT RIC's
+subscription manager, the subscription is confirmed to have reached the node,
+and then the node and the subscription manager are restarted in different
+orders. After each, submgr's own audit interface is asked what subscriptions
+it believes exist, and that answer is compared with what the node's log says
+it was ever asked to install.
+
+Three channels have to agree before a cell counts. What submgr claims, from
+its REST audit interface. What the node received, from the DU log line
+`Received RIC Subscription Request` at `lib/e2/common/e2_impl.cpp:79`,
+counted per gNB instance because that log is truncated on each start. And
+whether KPM indications arrive at the xApp, from the xApp's own output. Any
+disagreement between the three is an error rather than a finding.
+
+The figures below are from the fourth session, the one where all three
+channels were captured for every cell. P3 has been reproduced three times and
+P4 twice.
+
+### The baseline every verdict is read against
+
+The subscription reached the node at 13:41:59.798539, on an instance that had
+completed E2 setup at 13:35:10.381897. submgr wrote both of its records,
+`WriteRESTSubscriptionToDb` and `WriteSubscriptionToDb`, and told the xApp the
+subscribe had succeeded with an empty error cause. The xApp went on to log
+300 indications from that node.
+
+That is what a working subscription looks like on all three channels. Every
+verdict below is a departure from it.
+
+### P3, the node restarts while submgr is down
+
+submgr was stopped at 13:47:16 and the node was started twice inside its
+absence, which ended at 13:56:41. Those times are in
+`results/submgr-subscription-applied-timeline.txt`, which records what was
+done to the system rather than what any component reported.
+
+The instance that was live when submgr came back connected to the RIC at
+13:55:13.616787, was rejected with `control-processing-overload`, and
+completed setup on its 60 second retry at 13:56:14.710779. Its log then runs
+to the end of the capture with zero subscription requests. Because that log
+covers the instance's whole life, starting from its own connection setup, the
+zero is conclusive rather than a hole in the evidence.
+
+submgr then logged `E2 connection CONNECTED` for the node, followed by
+`readSubsFromDb= true` and `ReadRESTSubscriptions()`. The node is registered
+as healthy first and the record is restored second, with nothing between them
+that compares the two.
+
+What makes the cell is the absence. Between the subscription at 13:41:59 and
+the restore at 13:56:41, submgr's log carries no disconnect notification at
+all, across both of those node restarts. submgr has no record of the node
+ever having left.
+
+For contrast, that same log carries six node restarts submgr did witness, at
+06:51:49, 11:45:49, 12:48:27, 12:51:31, 12:56:58 and 13:07:28. Every one
+produced a `DISCONNECTED` notification followed immediately by
+`Registry: DeleteAllE2Subscriptions()`. The purge works. The only thing
+different about the P3 case is whether submgr was there to hear about it.
+
+### P4, the xApp tries again
+
+An xApp cannot recover from P3 by re-subscribing. With the stale record in
+place, the same xApp was killed with SIGKILL so that no unsubscribe could
+fire, then started again from the same endpoint with the same request.
+
+At 13:58:17 it was issued a new REST subscription id, told the subscribe had
+succeeded with an empty error cause, and that id was bound to E2 instance 1.
+That is the instance the stale record held, and it belonged to a node process
+killed at 13:47:19. No subscription request reached the node, and the
+restarted xApp logged zero indications where its predecessor had logged 300.
+
+submgr's log shows the difference mechanically. For the genuinely new
+subscription at 13:41:59 it wrote both `WriteRESTSubscriptionToDb` and
+`WriteSubscriptionToDb`. For the absorbed one at 13:58:17 it wrote
+`WriteRESTSubscriptionToDb` twice and no `WriteSubscriptionToDb` at all.
+
+The stale record was not replaced either. Both REST ids then stood in the
+registry pointing at the same absent instance.
+
+### What a restored record carries
+
+Fetched individually through `/ric/v1/get_e2subscriptions/{restId}`, the
+restored record still holds the node's old answer: `SubRespRcvd` true, and a
+cached subscription response admitting action 1. That is why the merge test
+accepted the second subscribe.
+
+One field does differ. On the live record `RMRRouteCreated` is true; on the
+restored record, and on the record the absorbed subscribe was bound to, it is
+false. All three are in
+`results/submgr-subscription-applied-e2sub-records.json`. submgr already
+holds a field that separates a restored record from a working one.
+
+### Recovery
+
+The record can be cleared, but not by the xApp. Through submgr's admin route
+`DELETE /ric/v1/delete_all_e2node_subscriptions/{ranName}`, submgr sent a
+subscription delete to the node at 12:10:25.725330. The node answered
+`E2AP: Sending subscription delete failure`, holding no such subscription.
+submgr sent it again at 12:10:27.725702, two seconds later, which matches its
+configured `e2tSubDelReqTime_ms` of 2000 and `e2tMaxSubDelReqTryCount` of 2.
+The node failed it a second time, and submgr removed its own record at
+12:10:29 regardless, logging `subscriptionCount=0`. An operator can fix this
+by hand if they know to look. The xApp cannot.
+
+### Why this reads as a design gap rather than a slip
+
+Both halves of the problem were addressed separately upstream. Commit
+`c7da4ee`, "E2 restart handling added - Implementation and unit test
+are ready", created `pkg/control/e2if_state.go`
+and is what makes P2 pass. Later commits handled submgr restarting. What is
+uncovered is the intersection of the two, and the reason it stays uncovered
+is that submgr has nothing to reconcile against. At 0.10.1, `isNodeBActive`
+in `pkg/control/e2if_state.go` reads the RNIB record for `ConnectionStatus`
+and nothing else, no code under `pkg/control/` reads any timestamp from that
+record, and nothing there reconciles or resyncs the restored subscriptions
+against node state. So a node that restarted and reconnected looks the same
+to submgr as one that never left.
+
+## Reproducing the submgr-subscription-applied row
+
+The full sequence is in `experiments/submgr-row-runbook.md`. In short: bring
+up the near-RT RIC with a gNB and a UE, subscribe with `kpm_mon_xapp.py`,
+then work the four cells with `experiments/submgr_subscription_audit.py`,
+taking a snapshot either side of each. The runbook attaches a UE before
+subscribing so the KPM metric has a subject, and it kills the xApp with
+SIGKILL at the P4 step so that no unsubscribe can clear the record under
+test.
+
+Four things matter for the evidence rather than for the result, and all four
+were learned by producing an artifact that proved nothing. The gNB's real log
+is the path in its config's `log: filename:` key, not the console capture, so
+grepping the console for subscription requests finds nothing and looks like a
+result. That log is truncated on every gNB start, so the before and after
+states of a restart can never sit in one file; copy it in the gap after the
+node is killed and before the replacement starts. The levels decide whether
+there is any evidence at all: at the default `radio_level` the ZMQ lines push
+the E2 lines out of a capped log within the hour, and with only
+`all_level: warning` set the E2 info lines are suppressed outright, so the
+config needs `radio_level: warning` alongside `e2ap_level: debug`. And the
+ZMQ link needs the gNB and the UE restarted together, gNB first, or the UE
+will not attach to a replacement gNB. The runbook carries all four with the
+commands.
+
+`experiments/submgr_row_trim.py` reduces the raw capture to the six
+evidence files it writes into `results/`.
+
 ## Observations from the code (not verdicts)
 
 These were read from the sources at the commits named. They say what the
@@ -521,8 +704,10 @@ code does; a verdict only comes from running the edits.
 In order, with what each needs, in docs/rows.md: the AIMLFW Model
 Management Service model store (Kubernetes), and the FlexRIC xApp SQLite
 sink. The control-action row is measured on OCUDU and sits in the second
-scorecard above; the same row against OpenAirInterface is still to do. None
-of the rest has a cell until it is measured.
+scorecard above; the same row against OpenAirInterface is still to do. The
+subscription state row is measured on submgr 0.10.1 and sits in the third
+scorecard; the same row against a RIC carrying more than one submgr replica
+is still to do. None of the rest has a cell until it is measured.
 
 ## Run it
 
