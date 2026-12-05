@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.1 (2026-12-05)
+
+- Measured the case that was left open in 0.5.0 and corrected the row
+  accordingly. `RMRRouteCreated` also goes false after a submgr restart where
+  the node never moved and the record is still valid, so it marks a record as
+  restored from SDL rather than as stale. 0.5.0 said submgr already held a
+  field separating a restored record from a working one; it does not, and
+  purging on that field would discard valid subscriptions.
+- Confirmed P1 on the indication channel rather than on registry snapshots
+  alone: with the node left running, the record survived the restart and
+  indications continued across it, from 15:28:31 through to 15:44:28 against
+  a restart at 15:35:31.
+- A stale record does not expire. The two records from the P4 run were still
+  being served more than seven days later, with no disconnect logged and the
+  same gNB instance connected throughout, until they were deleted by hand.
+- `experiments/submgr_row_trim.py` now reports the first and last indication
+  collection times present in an xApp log, so the span the indications cover
+  is readable from the artifact instead of only their count.
+
 ## 0.5.0 (2026-11-28)
 
 - Added a third scorecard, subscription state fidelity, and the

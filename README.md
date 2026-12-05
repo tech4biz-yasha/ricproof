@@ -25,9 +25,9 @@ node actually have it? Nothing is tampered with there. The store under
 examination is the RIC's own subscription registry, and the state goes wrong
 on its own, through restarts.
 
-Status: 0.5.0. Four measured rows across the three scorecards: two at-rest
+Status: 0.5.1. Four measured rows across the three scorecards: two at-rest
 rows (27 Oct 2026), one control outcome row (27 Nov 2026) and one
-subscription state row (28 Nov 2026). Only measured targets get a row; the
+subscription state row (28 Nov 2026, extended 5 Dec 2026). Only measured targets get a row; the
 next ones, with the code facts already checked for them, are in
 docs/rows.md.
 
@@ -611,6 +611,17 @@ subscription at 13:41:59 it wrote both `WriteRESTSubscriptionToDb` and
 The stale record was not replaced either. Both REST ids then stood in the
 registry pointing at the same absent instance.
 
+### How long a stale record lasts
+
+Until a person clears it. The two records from the P4 run were created on 28
+November at 13:41:59 and 13:58:17, and submgr's audit interface was still
+serving both of them when they were deleted by hand on 5 December at
+15:14:15, more than seven days later. Across that whole window submgr's log
+carries no disconnect notification, and the DU log shows a single gNB
+instance running unbroken from 28 November at 13:55:13, so the node was
+connected and healthy throughout. No component noticed, and nothing timed the
+records out.
+
 ### What a restored record carries
 
 Fetched individually through `/ric/v1/get_e2subscriptions/{restId}`, the
@@ -618,11 +629,24 @@ restored record still holds the node's old answer: `SubRespRcvd` true, and a
 cached subscription response admitting action 1. That is why the merge test
 accepted the second subscribe.
 
-One field does differ. On the live record `RMRRouteCreated` is true; on the
-restored record, and on the record the absorbed subscribe was bound to, it is
-false. All three are in
-`results/submgr-subscription-applied-e2sub-records.json`. submgr already
-holds a field that separates a restored record from a working one.
+One field does differ. On a live record `RMRRouteCreated` is true, and on
+the restored record it is false. That looked at first like something submgr
+could use on itself, so on 5 December we measured the case that decides it: a
+subscription that was genuinely valid, with the node left running, and only
+submgr restarted.
+
+It came back false there too. The record was created at 15:28:30 and
+confirmed on all three channels, submgr was restarted on its own at 15:35:31,
+and the DU log carries no connection setup anywhere on 5 December, so the
+node never moved. The restored record still read `RMRRouteCreated` false,
+while indications kept arriving through to 15:44:28 and the record stayed in
+the registry.
+
+So the field marks a record as having been restored from SDL. It does not
+mark it as stale, and anything that purged on it would discard perfectly good
+subscriptions. The records from both runs are in
+`results/submgr-subscription-applied-e2sub-records.json`. We mention it
+because it is the obvious thing to reach for and it does not work.
 
 ### Recovery
 

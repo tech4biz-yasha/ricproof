@@ -1,9 +1,9 @@
 {
  "suite": "ricproof",
- "version": "0.5.0",
+ "version": "0.5.1",
  "scorecard": "subscription-state-fidelity",
  "method": "subscription state fidelity probes P1 to P4; verdict words defined in the README",
- "date": "2026-11-28",
+ "date": "2026-12-05",
  "platform": "Ubuntu 24.04.3 x86_64",
  "detection_channels": [
   "what submgr claims, from its own REST audit interface at /ric/v1/restsubscriptions, /ric/v1/get_e2node_rest_subscriptions/{ranName} and /ric/v1/get_e2subscriptions/{restId}",
@@ -48,19 +48,20 @@
    "tool": "submgr-subscription-applied",
    "measured_on": "O-RAN SC ric-plt-submgr 0.10.1 in the near-RT RIC i-release via oran-sc-ric 621ade26251f69a4ad079ba98bb708d8e5aeeb98, against OCUDU gNB 19ac0af9e750bae8903351130b603347ee490c6d over E2SM-KPM RAN function 2 report style 1, metric DRB.UEThpDl",
    "detection_point": "submgr's own REST audit interface, checked against the DU log and the xApp",
-   "sessions": 4,
+   "sessions": 5,
    "repeats": {
     "node_restart_submgr_down": 3,
-    "resubscribe_after_stale": 2
+    "resubscribe_after_stale": 2,
+    "submgr_restart_node_up": 2
    },
-   "published_run": "run 4, 2026-11-28, the session with all three channels captured for every cell",
+   "published_run": "run 4, 2026-11-28, for P2 to P4; the P1 control was re-measured on 2026-12-05 with the indication channel included",
    "submgr_absence_s": 565,
    "submgr_absence_window": "13:47:16 to 13:56:41 UTC, per results/submgr-subscription-applied-timeline.txt; the node was started twice inside it",
    "cells": {
     "submgr_restart_node_up": {
      "status": "RETAINED",
      "verdict": "retained",
-     "detail": "record survived the restart and the node still held the subscription; correct, and it confirms the SDL restore path is live",
+     "detail": "record survived the restart and the node still held the subscription. Re-measured 2026-12-05 on all three channels rather than on registry snapshots alone: the record was created at 15:28:30, submgr was restarted alone at 15:35:31 with no connection setup on the node that day, and indications continued from 15:28:31 through to 15:44:28. Correct, and it confirms the SDL restore path is live",
      "probe_version": 1
     },
     "node_restart_submgr_up": {
@@ -83,9 +84,10 @@
     }
    },
    "incidental": {
-    "RMRRouteCreated": "true on a live record, false on both the restored record and the record the absorbed subscribe was bound to; see results/submgr-subscription-applied-e2sub-records.json",
+    "RMRRouteCreated": "true on a live record and false on a restored one, but false after a valid P1 restore as well, measured 2026-12-05. It therefore marks a record as restored from SDL, not as stale, and cannot be used to purge without discarding valid subscriptions; see results/submgr-subscription-applied-e2sub-records.json",
     "recovery": "submgr's admin route DELETE /ric/v1/delete_all_e2node_subscriptions/{ranName} clears the record: the node answered both delete requests with \"E2AP: Sending subscription delete failure\", at 12:10:25 and 12:10:27 UTC, and submgr removed its own record at 12:10:29 regardless",
-    "e2_setup_rejection": "the RIC rejected the first E2 setup with control-processing-overload after most node restarts and the node succeeded on its 60 second retry; not investigated"
+    "e2_setup_rejection": "the RIC rejected the first E2 setup with control-processing-overload after most node restarts and the node succeeded on its 60 second retry; not investigated",
+    "stale_record_lifetime": "a stale record does not expire. The two records from the P4 run, created 2026-11-28 at 13:41:59 and 13:58:17, were still served by the audit interface when deleted by hand on 2026-12-05 at 15:14:15, with no disconnect logged and one gNB instance connected throughout"
    }
   }
  ]

@@ -11,3 +11,8 @@ quoted in the row comes from the DU or submgr logs.
 2026-11-28T13:56:41 submgr started
 2026-11-28T13:58:15 xapp1 SIGKILLed, no unsubscribe sent
 2026-11-28T13:58:45 xapp2 started
+
+===== r5-timeline.txt =====
+2026-12-05T15:14:11 clearing the stale records left from 28 Nov
+2026-12-05T15:28:27 xapp restarted for a clean subscription
+2026-12-05T15:35:31 restarting submgr only, node left running

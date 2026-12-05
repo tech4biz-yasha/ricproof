@@ -512,5 +512,39 @@
   "xapps": [
    "10.0.2.20"
   ]
+ },
+ "r5-p1-after.json": {
+  "base": "http://10.0.2.13:8080/ric/v1",
+  "e2_nodes": [
+   "gnbd_001_001_00019b_0"
+  ],
+  "errors": [],
+  "per_node_rest_subscriptions": {
+   "gnbd_001_001_00019b_0": {
+    "3N3nEzmf2JA3WuiMgo7bZxNgo6U": {
+     "Created": "2026-12-05 15:28:30.265",
+     "InstanceIds": [
+      2
+     ],
+     "Meid": "gnbd_001_001_00019b_0",
+     "SubDelReqOngoing": false,
+     "SubReqOngoing": false
+    }
+   }
+  },
+  "rest_subscriptions": {
+   "3N3nEzmf2JA3WuiMgo7bZxNgo6U": {
+    "Created": "2026-12-05 15:28:30.265",
+    "InstanceIds": [
+     2
+    ],
+    "Meid": "gnbd_001_001_00019b_0",
+    "SubDelReqOngoing": false,
+    "SubReqOngoing": false
+   }
+  },
+  "xapps": [
+   "10.0.2.20"
+  ]
  }
 }

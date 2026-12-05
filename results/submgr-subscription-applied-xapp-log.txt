@@ -8,8 +8,19 @@ RIC Indication Received count: 300
 1795873318692 173/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
 Successfully subscribed with Subscription ID:  3MjoQEx93GUdl3ls2f9UJm76tU0
 Received Subscription ID to E2EventInstanceId mapping: 3MjoQEx93GUdl3ls2f9UJm76tU0 -> 1
--- first indication, verbatim --
+-- first indication, with its block --
 RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 1, KPM Report Style: 1
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2026-11-28 13:42:00
+-Measurements Data:
+-granulPeriod: 1000
+--Metric: DRB.UEThpDl, Value: [0.0]
+-- last indication, with its block --
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 1, KPM Report Style: 1
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2026-11-28 13:47:06
+-Measurements Data:
+-granulPeriod: 1000
 -- 3 own line(s) kept --
 
 ===== r4-xapp2 (r4-xapp2.log) =====
@@ -18,3 +29,21 @@ RIC Indication Received count: 0
 -- the xApp's own lines --
 1795874296539 186/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
 -- 1 own line(s) kept --
+
+===== r5-p1-xapp (r5-p1-xapp.log) =====
+total lines: 6559
+RIC Indication Received count: 937
+-- the xApp's own lines --
+1796484509155 199/RMR [INFO] ric message routing library on SI95 p=4562 mv=3 flg=00 id=a (f447e29 4.9.4 built: Dec 13 2023)
+Successfully subscribed with Subscription ID:  3N3nEzmf2JA3WuiMgo7bZxNgo6U
+Received Subscription ID to E2EventInstanceId mapping: 3N3nEzmf2JA3WuiMgo7bZxNgo6U -> 2
+-- first indication, with its block --
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 2, KPM Report Style: 1
+E2SM_KPM RIC Indication Content:
+-ColletStartTime:  2026-12-05 15:28:31
+-Measurements Data:
+-granulPeriod: 1000
+--Metric: DRB.UEThpDl, Value: [0.0]
+-- last indication, with its block --
+RIC Indication Received from gnbd_001_001_00019b_0 for Subscription ID: 2, KPM Report Style: 1
+-- 3 own line(s) kept --

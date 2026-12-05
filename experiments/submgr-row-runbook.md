@@ -313,7 +313,10 @@ EOF
 ```
 
 Capture the restored record and compare it with the live one from Phase 3.
-`RMRRouteCreated` is the field that differs.
+`RMRRouteCreated` is the field that differs, false on the restored record
+against true on the live one. Do not read that as a staleness signal: it also
+goes false after a P1 restore where the node never moved and the record is
+still valid, so it marks a record as restored from SDL and nothing more.
 
 ```
 cd ~/submgr-row-evidence && curl -s http://10.0.2.13:8080/ric/v1/get_e2subscriptions/REST_ID_HERE > p3-e2sub-stale.json

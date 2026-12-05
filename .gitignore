@@ -6,3 +6,4 @@ dist/
 build/
 .venv/
 deploy/a1pms/vardata/
+.DS_Store

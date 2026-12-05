@@ -58,5 +58,45 @@
    "SubReqMsg.FunctionId": 2,
    "SubRespRcvd": true
   }
+ ],
+ "r5-e2sub-p1-live.json": [
+  {
+   "ActionAdmittedList.Items": [
+    {
+     "ActionId": 1
+    }
+   ],
+   "DeleteFromDb": false,
+   "Meid.RanName": "gnbd_001_001_00019b_0",
+   "OngoingDelCount": 0,
+   "OngoingReqCount": 0,
+   "RMRRouteCreated": true,
+   "ReqId.Id": 1234,
+   "ReqId.InstanceId": 2,
+   "RetryFromXapp": false,
+   "SubReqMsg.ActionSetupCount": 1,
+   "SubReqMsg.FunctionId": 2,
+   "SubRespRcvd": true
+  }
+ ],
+ "r5-e2sub-p1-restored.json": [
+  {
+   "ActionAdmittedList.Items": [
+    {
+     "ActionId": 1
+    }
+   ],
+   "DeleteFromDb": false,
+   "Meid.RanName": "gnbd_001_001_00019b_0",
+   "OngoingDelCount": 0,
+   "OngoingReqCount": 0,
+   "RMRRouteCreated": false,
+   "ReqId.Id": 1234,
+   "ReqId.InstanceId": 2,
+   "RetryFromXapp": false,
+   "SubReqMsg.ActionSetupCount": 1,
+   "SubReqMsg.FunctionId": 2,
+   "SubRespRcvd": true
+  }
  ]
 }
