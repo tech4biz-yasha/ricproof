@@ -9,6 +9,8 @@ authors:
     affiliation: Tech4Biz Solutions
     orcid: "https://orcid.org/0009-0005-2166-4951"
 version: 0.6.0
+doi: 10.5281/zenodo.24918884
+date-released: 2026-12-07
 license: Apache-2.0
 identifiers:
   - type: doi

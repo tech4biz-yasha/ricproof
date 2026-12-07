@@ -1,6 +1,6 @@
 # ricproof
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23696820.svg)](https://doi.org/10.5281/zenodo.23696820)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24918884.svg)](https://doi.org/10.5281/zenodo.24918884)
 
 Does an Open RAN RIC notice when its stores are tampered with?
 
