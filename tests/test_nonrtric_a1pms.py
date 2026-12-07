@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Pinned verdicts for the nonrtric-a1pms-filestore row and its lifecycle.
 
 Needs a running A1PMS with two RICs and the RICPROOF_A1PMS_* variables

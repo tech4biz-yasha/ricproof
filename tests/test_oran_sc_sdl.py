@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Pinned verdicts for the oran-sc-sdl row and the adapter's own lifecycle.
 
 Needs a Redis reachable at RICPROOF_REDIS_URI; skipped otherwise. The

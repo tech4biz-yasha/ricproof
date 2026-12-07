@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Run the agmi at-rest edits against RIC stores and print the scorecard.
 
 The edits, the landed checks (control C3) and the verdict words come from

@@ -779,4 +779,4 @@ Internet-Draft). The pinned agmi commit is the one that carries T10.
 
 ## Author
 
-Yasha Khandelwal, yasha.khandelwal@tech4biz.io. MIT licence.
+Yasha Khandelwal, yasha.khandelwal@tech4biz.io. Apache 2.0 licence.

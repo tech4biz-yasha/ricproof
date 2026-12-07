@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """O-RAN SC near-RT RIC Shared Data Layer (SDL), Python client ricsdl, on Redis.
 
 What the store is

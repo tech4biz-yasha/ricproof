@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Independent walkthrough of the oran-sc-sdl row, outside the agmi harness.
 
 Each step makes one edit beneath the SDL client and prints what the client

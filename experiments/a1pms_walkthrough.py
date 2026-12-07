@@ -1,6 +1,6 @@
 # ricproof: RIC control-loop evidence conformance suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Walkthrough of the nonrtric-a1pms-filestore row with the near-RT RIC's view.
 
 The scorecard cell records what A1PMS serves on its own read path. This
