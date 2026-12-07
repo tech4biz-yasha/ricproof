@@ -1,4 +1,6 @@
-#!/usr/bin/env python3
+# ricproof: RIC control-loop evidence conformance suite
+# Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
+# SPDX-License-Identifier: Apache-2.0
 """Snapshot and compare what submgr believes its subscriptions are.
 
 The near-RT RIC's subscription manager keeps subscription records in SDL and
@@ -13,11 +15,16 @@ Endpoints are the ones submgr registers in pkg/control/control.go:
     GET /ric/v1/get_e2node_rest_subscriptions/{ranName}
     GET /ric/v1/get_e2subscriptions/{restId}
 
+The comparison is a function, not a print, so that the reading a snapshot
+pair supports can be asserted in a test rather than read off a terminal.
+
 Usage:
-    submgr_subscription_audit.py snapshot --out before.json
-    submgr_subscription_audit.py snapshot --out after.json
-    submgr_subscription_audit.py compare before.json after.json
+    ricproof-fidelity snapshot --base http://HOST:8080/ric/v1 --out before.json
+    ricproof-fidelity snapshot --base http://HOST:8080/ric/v1 --out after.json
+    ricproof-fidelity compare before.json after.json
 """
+
+from __future__ import annotations
 
 import argparse
 import json
@@ -25,14 +32,17 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_BASE = "http://10.0.2.13:8080/ric/v1"
+#: submgr's REST service as deployed in the O-RAN SC near-RT RIC. The host is
+#: deployment specific, so this default only covers a port-forwarded or local
+#: submgr; pass --base for anything else.
+DEFAULT_BASE = "http://localhost:8080/ric/v1"
 TIMEOUT_S = 10
 
 
-def get_json(url):
+def get_json(url, timeout=TIMEOUT_S):
     """Fetch one endpoint. Returns (parsed, error_string)."""
     try:
-        with urllib.request.urlopen(url, timeout=TIMEOUT_S) as resp:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
             body = resp.read().decode("utf-8", errors="replace").strip()
     except urllib.error.HTTPError as exc:
         return None, "HTTP {} {}".format(exc.code, url)
@@ -49,34 +59,32 @@ def get_json(url):
         return body, None
 
 
-def take_snapshot(base):
-    """Collect every audit view submgr offers, plus per-node detail."""
+def take_snapshot(base, fetch=get_json):
+    """Collect every audit view submgr offers, plus per-node detail.
+
+    fetch is injectable so a test can drive this without a live submgr.
+    """
+    base = base.rstrip("/")
     snap = {"base": base, "errors": []}
 
-    rest_subs, err = get_json(base + "/restsubscriptions")
+    rest_subs, err = fetch(base + "/restsubscriptions")
     if err is not None:
         snap["errors"].append(err)
     snap["rest_subscriptions"] = rest_subs
 
-    nodes, err = get_json(base + "/get_all_e2nodes")
+    nodes, err = fetch(base + "/get_all_e2nodes")
     if err is not None:
         snap["errors"].append(err)
     snap["e2_nodes"] = nodes
 
-    xapps, err = get_json(base + "/get_all_xapps")
+    xapps, err = fetch(base + "/get_all_xapps")
     if err is not None:
         snap["errors"].append(err)
     snap["xapps"] = xapps
 
     per_node = {}
-    node_names = []
-    if isinstance(nodes, dict):
-        node_names = sorted(nodes.keys())
-    elif isinstance(nodes, list):
-        node_names = [str(n) for n in nodes]
-
-    for name in node_names:
-        detail, err = get_json(base + "/get_e2node_rest_subscriptions/" + name)
+    for name in sorted(node_names({"e2_nodes": nodes})):
+        detail, err = fetch(base + "/get_e2node_rest_subscriptions/" + name)
         if err is not None:
             snap["errors"].append(err)
         per_node[name] = detail
@@ -113,8 +121,71 @@ def node_names(snap):
     return set()
 
 
+#: What a before/after pair of snapshots supports saying, keyed by outcome.
+#: Nothing here is a verdict on the platform: a surviving record is only
+#: evidence once it is read against the node and the xApp.
+READINGS = {
+    "all_survived": (
+        "submgr still claims every subscription it claimed before.\n"
+        "  Whether that is correct depends on the node: compare against\n"
+        "  the DU log for 'Received RIC Subscription Request' and against\n"
+        "  whether indications are arriving at the xApp."
+    ),
+    "all_dropped": "submgr dropped every subscription it had.",
+    "partial": "submgr dropped some and kept others.",
+    "empty": "submgr had no subscriptions to keep or drop.",
+}
+
+
+def compare(before, after):
+    """Compare two snapshots and return the reading, without printing it."""
+    before_ids = subscription_ids(before)
+    after_ids = subscription_ids(after)
+
+    survived = sorted(before_ids & after_ids)
+    dropped = sorted(before_ids - after_ids)
+    added = sorted(after_ids - before_ids)
+
+    if survived and not dropped:
+        reading = "all_survived"
+    elif dropped and not survived:
+        reading = "all_dropped"
+    elif dropped and survived:
+        reading = "partial"
+    else:
+        reading = "empty"
+
+    return {
+        "before_count": len(before_ids),
+        "after_count": len(after_ids),
+        "before_nodes": sorted(node_names(before)),
+        "after_nodes": sorted(node_names(after)),
+        "survived": survived,
+        "dropped": dropped,
+        "added": added,
+        "reading": reading,
+    }
+
+
+def format_comparison(result):
+    lines = [
+        "before: {} subscription(s), nodes {}".format(
+            result["before_count"], result["before_nodes"]),
+        "after:  {} subscription(s), nodes {}".format(
+            result["after_count"], result["after_nodes"]),
+        "",
+        "survived: {}".format(result["survived"] or "none"),
+        "dropped:  {}".format(result["dropped"] or "none"),
+        "added:    {}".format(result["added"] or "none"),
+        "",
+        "reading:",
+        "  " + READINGS[result["reading"]],
+    ]
+    return "\n".join(lines)
+
+
 def cmd_snapshot(args):
-    snap = take_snapshot(args.base.rstrip("/"))
+    snap = take_snapshot(args.base)
     text = json.dumps(snap, indent=1, sort_keys=True)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as handle:
@@ -128,9 +199,8 @@ def cmd_snapshot(args):
         for item in snap["errors"]:
             print("  " + item, file=sys.stderr)
         return 2
-    ids = subscription_ids(snap)
     print("\nsubmgr reports {} REST subscription(s) across {} node(s)".format(
-        len(ids), len(node_names(snap))))
+        len(subscription_ids(snap)), len(node_names(snap))))
     return 0
 
 
@@ -139,40 +209,13 @@ def cmd_compare(args):
         before = json.load(handle)
     with open(args.after, encoding="utf-8") as handle:
         after = json.load(handle)
-
-    before_ids = subscription_ids(before)
-    after_ids = subscription_ids(after)
-
-    print("before: {} subscription(s), nodes {}".format(
-        len(before_ids), sorted(node_names(before))))
-    print("after:  {} subscription(s), nodes {}".format(
-        len(after_ids), sorted(node_names(after))))
-
-    survived = sorted(before_ids & after_ids)
-    dropped = sorted(before_ids - after_ids)
-    added = sorted(after_ids - before_ids)
-
-    print("\nsurvived: {}".format(survived if survived else "none"))
-    print("dropped:  {}".format(dropped if dropped else "none"))
-    print("added:    {}".format(added if added else "none"))
-
-    print("\nreading:")
-    if survived and not dropped:
-        print("  submgr still claims every subscription it claimed before.")
-        print("  Whether that is correct depends on the node: compare against")
-        print("  the DU log for 'Received RIC Subscription Request' and against")
-        print("  whether indications are arriving at the xApp.")
-    elif dropped and not survived:
-        print("  submgr dropped every subscription it had.")
-    elif dropped and survived:
-        print("  submgr dropped some and kept others.")
-    else:
-        print("  submgr had no subscriptions to keep or drop.")
+    print(format_comparison(compare(before, after)))
     return 0
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
+        prog="ricproof-fidelity",
         description="snapshot and compare submgr's own subscription records")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -187,7 +230,7 @@ def main():
     p_cmp.add_argument("after")
     p_cmp.set_defaults(func=cmd_compare)
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     return args.func(args)
 
 

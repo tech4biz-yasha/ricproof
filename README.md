@@ -678,7 +678,7 @@ to submgr as one that never left.
 
 The full sequence is in `experiments/submgr-row-runbook.md`. In short: bring
 up the near-RT RIC with a gNB and a UE, subscribe with `kpm_mon_xapp.py`,
-then work the four cells with `experiments/submgr_subscription_audit.py`,
+then work the four cells with `ricproof/fidelity.py` (installed as `ricproof-fidelity`),
 taking a snapshot either side of each. The runbook attaches a UE before
 subscribing so the KPM metric has a subject, and it kills the xApp with
 SIGKILL at the P4 step so that no unsubscribe can clear the record under

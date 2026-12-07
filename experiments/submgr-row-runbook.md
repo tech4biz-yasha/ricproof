@@ -10,7 +10,7 @@ Target: O-RAN SC `ric-plt-submgr` 0.10.1, the version pinned in
 Three detection channels, so no single reading carries a cell:
 
 1. What submgr claims: its own audit endpoints, read with
-   `experiments/submgr_subscription_audit.py`.
+   `ricproof/fidelity.py` (installed as `ricproof-fidelity`).
 2. What the node has: the DU log line `Received RIC Subscription Request`
    from `lib/e2/common/e2_impl.cpp:79`, which appears for every request that
    reaches the node.
@@ -148,7 +148,7 @@ Confirm the subscription reached the node, and snapshot what submgr claims.
 ```
 cd ~/submgr-row-evidence
 grep -c "Received RIC Subscription Request" /tmp/gnb.log
-python3 ~/submgr_subscription_audit.py snapshot --out p1-before.json
+python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p1-before.json
 curl -s http://10.0.2.13:8080/ric/v1/restsubscriptions; echo
 ```
 
@@ -166,7 +166,7 @@ compare. P1 passes if submgr kept the record and indications continue.
 cd ~/submgr-row-evidence
 docker restart ric_submgr >/dev/null && echo "$(date -u +%Y-%m-%dT%H:%M:%S) submgr restarted, node up" | tee -a timeline.txt
 sleep 25
-python3 ~/submgr_subscription_audit.py snapshot --out p1-after.json && python3 ~/submgr_subscription_audit.py compare p1-before.json p1-after.json
+python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p1-after.json && python3 ~/fidelity.py compare p1-before.json p1-after.json
 grep -c "RIC Indication Received" ~/submgr-row-evidence/p1-xapp.log
 ```
 
@@ -194,7 +194,7 @@ Snapshot and compare. P2 passes if submgr purged the record. That is the E2
 restart handling from commit `c7da4ee` working as designed.
 
 ```
-cd ~/submgr-row-evidence && python3 ~/submgr_subscription_audit.py snapshot --out p2-after.json && python3 ~/submgr_subscription_audit.py compare p1-after.json p2-after.json
+cd ~/submgr-row-evidence && python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p2-after.json && python3 ~/fidelity.py compare p1-after.json p2-after.json
 ```
 
 Confirm the purge on submgr's own side as well, which is the mechanism rather
@@ -223,7 +223,7 @@ sudo pkill -9 -f kpm_mon_xapp; sleep 4
 sleep 30
 grep -c "RIC Indication Received" p3-xapp.log
 grep -c "Received RIC Subscription Request" /tmp/gnb.log
-python3 ~/submgr_subscription_audit.py snapshot --out p3-before.json
+python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p3-before.json
 ```
 
 Capture the live record for this subscription too, with its new REST id.
@@ -269,7 +269,7 @@ Start submgr and let the restore run.
 cd ~/submgr-row-evidence
 docker start ric_submgr >/dev/null && echo "$(date -u +%Y-%m-%dT%H:%M:%S) submgr started" | tee -a timeline.txt
 sleep 25
-python3 ~/submgr_subscription_audit.py snapshot --out p3-stale.json
+python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p3-stale.json
 curl -s http://10.0.2.13:8080/ric/v1/restsubscriptions; echo
 ```
 
@@ -353,7 +353,7 @@ cd ~/submgr-row-evidence
 cp /tmp/gnb.log p4-absorb-gnb.log
 echo "subscription requests on the live instance: $(grep -c 'Received RIC Subscription Request' p4-absorb-gnb.log)"
 echo "indications at the new xApp: $(grep -c 'RIC Indication Received' p4-xapp.log)"
-python3 ~/submgr_subscription_audit.py snapshot --out p4-absorbed.json
+python3 ~/fidelity.py snapshot --base http://10.0.2.13:8080/ric/v1 --out p4-absorbed.json
 curl -s http://10.0.2.13:8080/ric/v1/get_e2subscriptions/NEW_REST_ID_HERE > p4-e2sub-absorbed.json
 ```
 

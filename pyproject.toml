@@ -32,6 +32,7 @@ dev = ["pytest", "ruff"]
 
 [project.scripts]
 ricproof = "ricproof.runner:main"
+ricproof-fidelity = "ricproof.fidelity:main"
 
 [project.urls]
 Repository = "https://github.com/tech4biz-yasha/ricproof"
