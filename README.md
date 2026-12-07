@@ -771,6 +771,15 @@ installing ricsdl with `--no-deps` on top of redis 4.3.6 (the version it
 pins) is the workaround. The runner uses its own namespaces under a random
 `ricproof-` prefix and deletes them on teardown.
 
+## Contributing
+
+A contribution here is a measurement rather than an opinion, and
+CONTRIBUTING.md sets out what a row has to carry before it can go in a
+scorecard. GOVERNANCE.md says how decisions get made and how a published
+verdict changes. MAINTAINERS.md lists who is responsible. SECURITY.md
+covers both a problem in ricproof itself and a finding about a platform
+ricproof measures, which go upstream before they are published here.
+
 ## Method
 
 The edits, the guard and the verdict words are agmi's. The at-rest method
