@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.6.0 (2026-12-07)
+
+- Relicensed from MIT to Apache 2.0. O-RAN Software Community code is
+  Apache 2.0, so a suite meant to be proposed and run alongside it should
+  be too. A NOTICE file is added, and the SPDX headers, the packaging
+  classifier and the citation file follow.
+- The submgr snapshot tool ships as a second console command,
+  `ricproof-fidelity`, promoted from
+  `experiments/submgr_subscription_audit.py`. It no longer carries a lab
+  address: the default base is `localhost:8080` and the runbook passes
+  `--base` explicitly, so the eight command lines in the runbook changed.
+- `compare()` returns the reading as a dict and `format_comparison()`
+  prints it, so what a before and after snapshot pair supports can be
+  asserted in a test instead of read off a terminal. `take_snapshot()`
+  takes an injectable fetch for the same reason.
+- `tests/test_fidelity.py` adds nineteen cases. They cover the response
+  shapes submgr's audit handlers marshal, including the null body
+  `get_all_e2nodes` returns when no E2 node is connected, and the four
+  readings `compare()` can reach. They need no lab, so they are frozen
+  copies rather than a check on upstream; the live check stays the
+  runbook against a deployed RIC.
+- Added CONTRIBUTING.md, GOVERNANCE.md, MAINTAINERS.md and SECURITY.md.
+  GOVERNANCE.md records that a measurement beats an argument and that a
+  row has to be reproducible by somebody else. SECURITY.md records that a
+  finding about a measured platform goes to its own maintainers before it
+  appears in a scorecard here.
+- A `.mailmap` collapses the two spellings of the author's name in the
+  commit history.
+- CITATION.cff named version 0.2.0 while the package was at 0.5.1, and
+  its `doi` and `date-released` described the archived 0.2.0 deposit
+  rather than the version named above them. The Zenodo DOI now sits under
+  `identifiers`, labelled as that archive.
+
 ## 0.5.1 (2026-12-05)
 
 - Measured the case that was left open in 0.5.0 and corrected the row

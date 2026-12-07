@@ -25,7 +25,7 @@ node actually have it? Nothing is tampered with there. The store under
 examination is the RIC's own subscription registry, and the state goes wrong
 on its own, through restarts.
 
-Status: 0.5.1. Four measured rows across the three scorecards: two at-rest
+Status: 0.6.0. Four measured rows across the three scorecards: two at-rest
 rows (27 Oct 2026), one control outcome row (27 Nov 2026) and one
 subscription state row (28 Nov 2026, extended 5 Dec 2026). Only measured targets get a row; the
 next ones, with the code facts already checked for them, are in
